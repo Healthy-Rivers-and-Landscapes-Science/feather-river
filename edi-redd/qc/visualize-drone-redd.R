@@ -41,15 +41,16 @@ ground_survey_locations <- st_layers(gdb_path)$name |>
   st_as_sf()
 
 ground_color <- "#1a7f4b"
+ground_pt_color <- "#f2d544"
 
 channel_pal <- colorFactor(c("#2a78d6", "#eb6834"), domain = c("HFC", "LFC"))
 route_color <- "black"
 
 ### Drone location name -> published EDI location name QC ----
 
-# Goal: map every drone `location` to a location name in the published ground
-# survey EDI package (edi.1802: data/survey_site_area.csv and
-# data/redd_observations.csv - lowercase, no spaces, e.g. "uppercottonwood").
+# Goal: map every drone (and 2024-2025 ground) `location` to a location name in
+# the published EDI package (edi.1802.4 copy in data/edi.1802.4/: survey_site_area.csv
+# and redd_observations.csv - lowercase, no spaces, e.g. "uppercottonwood").
 # The ground survey location boundaries (gdb layers) are named the same way,
 # so each redd's EDI name is also checked against its boundary. The result goes
 # in drone_to_edi_location_qc.csv and in each redd's popup on the map below.
@@ -64,8 +65,8 @@ route_color <- "black"
 norm_name <- function(x) str_replace_all(str_to_lower(x), "[^a-z0-9]", "")
 
 edi_sites <- union(
-  read_csv(here::here("edi-redd", "archive_of_edi_1802.4_and_earlier", "data", "survey_site_area.csv"), show_col_types = FALSE)$location,
-  read_csv(here::here("edi-redd", "archive_of_edi_1802.4_and_earlier", "data", "redd_observations.csv"), col_select = location, show_col_types = FALSE)$location
+  read_csv(here::here("edi-redd", "data", "edi.1802.4", "survey_site_area.csv"), show_col_types = FALSE)$location,
+  read_csv(here::here("edi-redd", "data", "edi.1802.4", "redd_observations.csv"), col_select = location, show_col_types = FALSE)$location
 ) |> unique()
 
 crosswalk <- drone_redd_clean_all |>
@@ -154,23 +155,87 @@ crosswalk_qc <- crosswalk |>
 
 write_csv(crosswalk_qc, file.path(diagnostics_dir, "drone_to_edi_location_qc.csv"))
 
-# which drone location name(s) map to each ground boundary's EDI name (shown
-# in the boundary popup)
-mapped_to <- crosswalk |>
-  filter(!is.na(edi_location)) |>
-  group_by(key = edi_location) |>
-  summarise(drone_names = paste(sort(drone_location), collapse = ", "), .groups = "drop")
+# 2024-2025 ground survey redds (ground_redd_clean.csv already carries
+# edi_location from clean-data.R; re-derived here from the ground crosswalk so
+# the check still works if the crosswalk is edited before clean-data.R is re-run)
+ground_crosswalk <- read_csv(file.path(project_dir, "data", "crosswalk", "ground_to_edi_location_crosswalk.csv"),
+                             show_col_types = FALSE)
+
+ground_pts <- read_csv(file.path(clean_data_dir, "ground_redd_clean.csv"), show_col_types = FALSE) |>
+  filter(!is.na(longitude), !is.na(latitude)) |>
+  select(-any_of(c("edi_location", "basis"))) |>
+  left_join(ground_crosswalk |> select(ground_location, edi_location, basis),
+            by = c("location" = "ground_location")) |>
+  st_as_sf(coords = c("longitude", "latitude"), crs = 4326, remove = FALSE)
+
+if (any(is.na(ground_pts$edi_location))) {
+  warning("ground location(s) with no EDI name in the crosswalk: ",
+          paste(unique(ground_pts$location[is.na(ground_pts$edi_location)]), collapse = ", "))
+}
+
+# same boundary check as the drone points: is each ground redd inside the
+# polygon of the EDI site it was matched to?
+ground_pts_m   <- st_transform(ground_pts, 3310)
+ground_own_idx <- match(ground_pts$edi_location, ground_poly$key)
+ground_hits    <- st_intersects(ground_pts_m, polys_m)
+ground_has_own <- which(!is.na(ground_own_idx))
+ground_own_dist <- rep(NA_real_, nrow(ground_pts_m))
+ground_own_dist[ground_has_own] <- as.numeric(
+  st_distance(ground_pts_m[ground_has_own, ], polys_m[ground_own_idx[ground_has_own], ], by_element = TRUE))
+
+ground_pts <- ground_pts |>
+  mutate(
+    contained_in = map_chr(ground_hits, \(i) paste(ground_poly$polygon_name[i], collapse = " + ")),
+    own_dist_m   = ground_own_dist,
+    position = case_when(
+      is.na(ground_own_idx)                                   ~ "EDI site has no boundary polygon",
+      map2_lgl(ground_hits, ground_own_idx, \(h, o) o %in% h) ~ "inside own boundary",
+      contained_in != ""                                      ~ "inside a different boundary",
+      TRUE                                                    ~ "outside all boundaries"
+    ),
+    position = factor(position, levels = position_levels)
+  )
+
+# per ground location evidence behind each ground crosswalk row
+ground_crosswalk_qc <- ground_pts |> st_drop_geometry() |>
+  group_by(ground_location = location, edi_location, basis) |>
+  summarise(
+    n_points = n(),
+    n_inside_own = sum(position == "inside own boundary"),
+    n_inside_other = sum(position == "inside a different boundary"),
+    n_outside_all = sum(position == "outside all boundaries"),
+    n_no_polygon = sum(position == "EDI site has no boundary polygon"),
+    .groups = "drop"
+  ) |>
+  arrange(str_detect(basis, "exact"), ground_location)
+
+write_csv(ground_crosswalk_qc, file.path(diagnostics_dir, "ground_to_edi_location_qc.csv"))
+
+# drone and ground name(s) that map to each boundary's EDI name (shown in the
+# boundary popup) - from the combined lookup built by clean/build-location-lookup.R
+location_lookup <- read_csv(file.path(project_dir, "data", "crosswalk", "location_lookup.csv"),
+                            show_col_types = FALSE)
 
 poly_map <- ground_poly |>
-  left_join(mapped_to, by = "key") |>
+  left_join(location_lookup |> select(key = edi_location, drone_names = drone_location, ground_names = ground_location),
+            by = "key") |>
   mutate(has_drone_name = !is.na(drone_names))
 
-### Map: ground survey boundaries, drone flight routes, drone redds ----
+### Map: ground survey boundaries, drone flight routes, drone and ground redds ----
 
 point_popup <- ~paste0(
   "<b>Drone redd location name:</b> ", location, "<br>",
   "<b>Published EDI location name:</b> ", edi_location, "<br>",
   date, " (", channel_location, ")<br>",
+  position,
+  if_else(contained_in != "", paste0("<br>inside boundary: ", contained_in), ""),
+  if_else(!is.na(own_dist_m) & own_dist_m > 0, paste0("<br>", round(own_dist_m, 1), " m from its own boundary"), "")
+)
+
+ground_point_popup <- ~paste0(
+  "<b>Ground survey location name:</b> ", location, "<br>",
+  "<b>Published EDI location name:</b> ", edi_location, "<br>",
+  date, "<br>",
   position,
   if_else(contained_in != "", paste0("<br>inside boundary: ", contained_in), ""),
   if_else(!is.na(own_dist_m) & own_dist_m > 0, paste0("<br>", round(own_dist_m, 1), " m from its own boundary"), "")
@@ -189,9 +254,10 @@ drone_map <- leaflet() |>
     data = poly_map,
     color = ground_color, fillColor = ground_color, weight = 2, fillOpacity = 0.25,
     #label = ~polygon_name,
-    popup = ~paste0("<b>Ground Survey Name: </b>", polygon_name
-      # "<b>Published EDI location name:</b> ", key, "<br>",
-      # "<b>Drone redd location name(s):</b> ", replace_na(drone_names, "none")
+    popup = ~paste0(
+      "<b>Published EDI location name:</b> ", key, "<br>",
+      "<b>Drone location name(s):</b> ", replace_na(drone_names, "none"), "<br>",
+      "<b>Ground survey location name(s):</b> ", replace_na(ground_names, "none")
     ),
     group = "Ground survey locations"
   ) |>
@@ -209,15 +275,21 @@ drone_map <- leaflet() |>
     popup = point_popup,
     group = "Drone redds"
   ) |>
+  addCircleMarkers(
+    data = ground_pts,
+    radius = 4, color = "black", weight = 1, fillColor = ground_pt_color, fillOpacity = 0.9,
+    popup = ground_point_popup,
+    group = "Ground redds (2024-2025)"
+  ) |>
   addLayersControl(
     baseGroups = c("Street", "Satellite"),
-    overlayGroups = c("Ground survey locations", "Flight routes", "Drone redds"),
+    overlayGroups = c("Ground survey locations", "Flight routes", "Drone redds", "Ground redds (2024-2025)"),
     options = layersControlOptions(collapsed = FALSE)
   ) |>
   addLegend(
     position = "bottomright",
-    colors = c("#2a78d6", "#eb6834", "black", ground_color),
-    labels = c("HFC redd", "LFC redd", "flight route", "ground survey location"),
+    colors = c("#2a78d6", "#eb6834", ground_pt_color, "black", ground_color),
+    labels = c("HFC drone redd", "LFC drone redd", "ground survey redd", "flight route", "ground survey location"),
     title = "Legend"
   )
 
@@ -236,3 +308,5 @@ unlink(file.path(diagnostics_dir, "drone_flight_redd_map_files"), recursive = TR
 
 print(count(crosswalk_qc, basis))
 print(redd_pts_xw |> st_drop_geometry() |> count(position))
+print(ground_crosswalk_qc)
+print(ground_pts |> st_drop_geometry() |> count(position))
