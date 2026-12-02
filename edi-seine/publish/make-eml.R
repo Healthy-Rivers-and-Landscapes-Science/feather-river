@@ -43,9 +43,8 @@ data_file_names <- "all_seine_clean.csv"
 # Attribute definition file(s), in the same order as data_file_names. Filenames
 # only; make_eml_edi() reads from publish/metadata/attributes/. Convention is
 # attributes_<data table name>.csv, so this matches the data file above.
-# REVIEW: this file does not exist yet - copy
-# publish/metadata/attributes/attributes_csv_template.csv to this name and fill
-# in one row per column of all_seine_clean.csv (29 columns).
+# This file has one row per column of all_seine_clean.csv (26 columns, in the
+# same order). Update it whenever columns are added or removed in clean-data.R.
 attributes_file_names <- "attributes_all_seine_clean.csv"
 
 # ==============================================================================

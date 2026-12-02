@@ -1,0 +1,790 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="edi.000.1" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd" system="edi">
+  <access authSystem="https://pasta.edirepository.org/authentication" order="allowFirst" scope="document">
+    <allow>
+      <principal>uid=,o=EDI,dc=edirepository,dc=org</principal>
+      <permission>all</permission>
+    </allow>
+    <allow>
+      <principal>public</principal>
+      <permission>read</permission>
+    </allow>
+  </access>
+  <dataset>
+    <title>Feather River Beach Seine Fish Survey Data, 1997-2025</title>
+    <creator>
+      <individualName>
+        <givenName>Ryon</givenName>
+        <surName>Kurth</surName>
+      </individualName>
+      <organizationName>California Department of Water Resources</organizationName>
+      <electronicMailAddress>Ryon.Kurth@water.ca.gov</electronicMailAddress>
+    </creator>
+    <creator>
+      <individualName>
+        <givenName>Kassie</givenName>
+        <surName>Henley</surName>
+      </individualName>
+      <organizationName>California Department of Water Resources</organizationName>
+      <electronicMailAddress>Kassie.Henley@water.ca.gov</electronicMailAddress>
+    </creator>
+    <pubDate>2026-12-02</pubDate>
+    <abstract>
+      <para>This dataset contains fish catch and habitat observations from beach seine surveys conducted by the California Department of Water Resources (DWR) on the lower Feather River, California, from 1997 to 2025. The surveys began in the late 1990s to document the species composition, distribution, relative abundance and migration timing of fishes in the river, and to supplement rotary screw trap monitoring, which operates at fixed locations and is less effective at capturing larger juvenile salmonids. Juvenile Chinook salmon (Oncorhynchus tshawytscha) and steelhead (O. mykiss) are the target species, but all species captured are recorded. The study area extends from the Fish Barrier Dam (river mile 67) to the confluence with the Sacramento River (river mile 0) and includes the low flow channel and the high flow channel; sites in this dataset span river miles 12.5 to 66.5. Fish were captured with beach seines, most often a 50-foot seine, using a sweeping technique in open habitat and a box or ramp technique at boat ramps and backwaters. Captured fish were identified to the lowest possible taxonomic level and counted. A subsample of each species (generally up to 50 salmonids and up to 20 other fish per haul) was measured for fork length. Salmonids were assigned a life stage and Chinook salmon a run. Each record also carries the sample date, location, river mile, gear, haul length, width and depth, water temperature, a rating of how the haul went, and habitat descriptors (substrate, cover and stream feature). The 60,699 records come from about 2,000 seine samples at 42 river-mile sites (225 recorded location names) and were compiled from three source periods (1997-2001, 2008-2014 and 2015-2025). Sampling occurred in 1997-2001, 2008-2009, 2013-2014 and 2015-2025, mostly between January and August; no data are included for 2002-2007 or 2010-2012. Sites were generally revisited monthly, but substitute sites were used when flow prevented sampling, the lowermost 20 river miles were under-sampled, and some samples targeted hatchery releases, so these data should not be treated as a random or complete census of the fish community. Records from 1997-2001 are individual fish, whereas 2008-2025 records carry a count. Haul dimensions and depths are in meters; the definition of seine area differs between source periods and is described in the attribute definitions. These data are published to support the Healthy Rivers and Landscapes Science Program.
+</para>
+    </abstract>
+    <keywordSet>
+      <keyword>Healthy Rivers and Landscapes</keyword>
+      <keyword>Feather River</keyword>
+      <keyword>beach seine</keyword>
+      <keyword>juvenile fish</keyword>
+      <keyword>fish community</keyword>
+      <keyword>Chinook salmon</keyword>
+      <keyword>Oncorhynchus tshawytscha</keyword>
+      <keyword>Oncorhynchus mykiss</keyword>
+      <keyword>fish monitoring</keyword>
+      <keyword>habitat</keyword>
+      <keyword>low flow channel</keyword>
+      <keyword>high flow channel</keyword>
+      <keyword>California</keyword>
+      <keyword>Central Valley</keyword>
+    </keywordSet>
+    <intellectualRights>
+      <para>This information is released under the Creative Commons license - Attribution - CC BY (https://creativecommons.org/licenses/by/4.0/). The consumer of these data ("Data User" herein) is required to cite it appropriately in any publication that results from its use. The Data User should realize that these data may be actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. The Data User is urged to contact the authors of these data if any questions about methodology or results occur. Where appropriate, the Data User is encouraged to consider collaboration or co-authorship with the authors. The Data User should realize that misinterpretation of data may occur if used out of context of the original study. While substantial efforts are made to ensure the accuracy of data and associated documentation, complete accuracy of data sets cannot be guaranteed. All data are made available "as is." The Data User should be aware, however, that data are updated periodically and it is the responsibility of the Data User to check for new versions of the data. The data authors and the repository where these data were obtained shall not be liable for damages resulting from any use or misinterpretation of the data. Thank you.
+</para>
+    </intellectualRights>
+    <coverage>
+      <geographicCoverage>
+        <geographicDescription>Lower Feather River, California (river miles 12.5 to 66.5)</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-121.6481</westBoundingCoordinate>
+          <eastBoundingCoordinate>-121.5497</eastBoundingCoordinate>
+          <northBoundingCoordinate>39.5177</northBoundingCoordinate>
+          <southBoundingCoordinate>38.9329</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <temporalCoverage>
+        <rangeOfDates>
+          <beginDate>
+            <calendarDate>1997-01-21</calendarDate>
+          </beginDate>
+          <endDate>
+            <calendarDate>2025-07-18</calendarDate>
+          </endDate>
+        </rangeOfDates>
+      </temporalCoverage>
+      <taxonomicCoverage>
+        <taxonomicClassification>
+          <taxonRankName>kingdom</taxonRankName>
+          <taxonRankValue>Animalia</taxonRankValue>
+          <commonName>animals</commonName>
+          <taxonId provider="https://itis.gov">202423</taxonId>
+          <taxonomicClassification>
+            <taxonRankName>subkingdom</taxonRankName>
+            <taxonRankValue>Bilateria</taxonRankValue>
+            <commonName>triploblasts</commonName>
+            <taxonId provider="https://itis.gov">914154</taxonId>
+            <taxonomicClassification>
+              <taxonRankName>infrakingdom</taxonRankName>
+              <taxonRankValue>Deuterostomia</taxonRankValue>
+              <taxonId provider="https://itis.gov">914156</taxonId>
+              <taxonomicClassification>
+                <taxonRankName>phylum</taxonRankName>
+                <taxonRankValue>Chordata</taxonRankValue>
+                <commonName>chordates</commonName>
+                <taxonId provider="https://itis.gov">158852</taxonId>
+                <taxonomicClassification>
+                  <taxonRankName>subphylum</taxonRankName>
+                  <taxonRankValue>Vertebrata</taxonRankValue>
+                  <commonName>vertebrates</commonName>
+                  <taxonId provider="https://itis.gov">331030</taxonId>
+                  <taxonomicClassification>
+                    <taxonRankName>infraphylum</taxonRankName>
+                    <taxonRankValue>Gnathostomata</taxonRankValue>
+                    <taxonId provider="https://itis.gov">914179</taxonId>
+                    <taxonomicClassification>
+                      <taxonRankName>superclass</taxonRankName>
+                      <taxonRankValue>Actinopterygii</taxonRankValue>
+                      <commonName>ray-finned fishes</commonName>
+                      <commonName>spiny rayed fishes</commonName>
+                      <taxonId provider="https://itis.gov">161061</taxonId>
+                      <taxonomicClassification>
+                        <taxonRankName>class</taxonRankName>
+                        <taxonRankValue>Teleostei</taxonRankValue>
+                        <taxonId provider="https://itis.gov">161105</taxonId>
+                        <taxonomicClassification>
+                          <taxonRankName>superorder</taxonRankName>
+                          <taxonRankValue>Protacanthopterygii</taxonRankValue>
+                          <taxonId provider="https://itis.gov">161928</taxonId>
+                          <taxonomicClassification>
+                            <taxonRankName>order</taxonRankName>
+                            <taxonRankValue>Salmoniformes</taxonRankValue>
+                            <commonName>salmons</commonName>
+                            <taxonId provider="https://itis.gov">161929</taxonId>
+                            <taxonomicClassification>
+                              <taxonRankName>family</taxonRankName>
+                              <taxonRankValue>Salmonidae</taxonRankValue>
+                              <commonName>salmonids</commonName>
+                              <commonName>trouts and salmons</commonName>
+                              <commonName>salmons</commonName>
+                              <commonName>trouts</commonName>
+                              <taxonId provider="https://itis.gov">161931</taxonId>
+                              <taxonomicClassification>
+                                <taxonRankName>subfamily</taxonRankName>
+                                <taxonRankValue>Salmoninae</taxonRankValue>
+                                <taxonId provider="https://itis.gov">623286</taxonId>
+                                <taxonomicClassification>
+                                  <taxonRankName>genus</taxonRankName>
+                                  <taxonRankValue>Oncorhynchus</taxonRankValue>
+                                  <commonName>Pacific salmon</commonName>
+                                  <taxonId provider="https://itis.gov">161974</taxonId>
+                                  <taxonomicClassification>
+                                    <taxonRankName>species</taxonRankName>
+                                    <taxonRankValue>Oncorhynchus tshawytscha</taxonRankValue>
+                                    <commonName>Chinook salmon</commonName>
+                                    <commonName>king salmon</commonName>
+                                    <taxonId provider="https://itis.gov">161980</taxonId>
+                                  </taxonomicClassification>
+                                </taxonomicClassification>
+                              </taxonomicClassification>
+                            </taxonomicClassification>
+                          </taxonomicClassification>
+                        </taxonomicClassification>
+                      </taxonomicClassification>
+                    </taxonomicClassification>
+                  </taxonomicClassification>
+                </taxonomicClassification>
+              </taxonomicClassification>
+            </taxonomicClassification>
+          </taxonomicClassification>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankName>kingdom</taxonRankName>
+          <taxonRankValue>Animalia</taxonRankValue>
+          <commonName>animals</commonName>
+          <taxonId provider="https://itis.gov">202423</taxonId>
+          <taxonomicClassification>
+            <taxonRankName>subkingdom</taxonRankName>
+            <taxonRankValue>Bilateria</taxonRankValue>
+            <commonName>triploblasts</commonName>
+            <taxonId provider="https://itis.gov">914154</taxonId>
+            <taxonomicClassification>
+              <taxonRankName>infrakingdom</taxonRankName>
+              <taxonRankValue>Deuterostomia</taxonRankValue>
+              <taxonId provider="https://itis.gov">914156</taxonId>
+              <taxonomicClassification>
+                <taxonRankName>phylum</taxonRankName>
+                <taxonRankValue>Chordata</taxonRankValue>
+                <commonName>chordates</commonName>
+                <taxonId provider="https://itis.gov">158852</taxonId>
+                <taxonomicClassification>
+                  <taxonRankName>subphylum</taxonRankName>
+                  <taxonRankValue>Vertebrata</taxonRankValue>
+                  <commonName>vertebrates</commonName>
+                  <taxonId provider="https://itis.gov">331030</taxonId>
+                  <taxonomicClassification>
+                    <taxonRankName>infraphylum</taxonRankName>
+                    <taxonRankValue>Gnathostomata</taxonRankValue>
+                    <taxonId provider="https://itis.gov">914179</taxonId>
+                    <taxonomicClassification>
+                      <taxonRankName>superclass</taxonRankName>
+                      <taxonRankValue>Actinopterygii</taxonRankValue>
+                      <commonName>ray-finned fishes</commonName>
+                      <commonName>spiny rayed fishes</commonName>
+                      <taxonId provider="https://itis.gov">161061</taxonId>
+                      <taxonomicClassification>
+                        <taxonRankName>class</taxonRankName>
+                        <taxonRankValue>Teleostei</taxonRankValue>
+                        <taxonId provider="https://itis.gov">161105</taxonId>
+                        <taxonomicClassification>
+                          <taxonRankName>superorder</taxonRankName>
+                          <taxonRankValue>Protacanthopterygii</taxonRankValue>
+                          <taxonId provider="https://itis.gov">161928</taxonId>
+                          <taxonomicClassification>
+                            <taxonRankName>order</taxonRankName>
+                            <taxonRankValue>Salmoniformes</taxonRankValue>
+                            <commonName>salmons</commonName>
+                            <taxonId provider="https://itis.gov">161929</taxonId>
+                            <taxonomicClassification>
+                              <taxonRankName>family</taxonRankName>
+                              <taxonRankValue>Salmonidae</taxonRankValue>
+                              <commonName>salmonids</commonName>
+                              <commonName>trouts and salmons</commonName>
+                              <commonName>salmons</commonName>
+                              <commonName>trouts</commonName>
+                              <taxonId provider="https://itis.gov">161931</taxonId>
+                              <taxonomicClassification>
+                                <taxonRankName>subfamily</taxonRankName>
+                                <taxonRankValue>Salmoninae</taxonRankValue>
+                                <taxonId provider="https://itis.gov">623286</taxonId>
+                                <taxonomicClassification>
+                                  <taxonRankName>genus</taxonRankName>
+                                  <taxonRankValue>Oncorhynchus</taxonRankValue>
+                                  <commonName>Pacific salmon</commonName>
+                                  <taxonId provider="https://itis.gov">161974</taxonId>
+                                  <taxonomicClassification>
+                                    <taxonRankName>species</taxonRankName>
+                                    <taxonRankValue>Oncorhynchus mykiss</taxonRankValue>
+                                    <commonName>rainbow trout</commonName>
+                                    <commonName>steelhead</commonName>
+                                    <commonName>redband trout</commonName>
+                                    <taxonId provider="https://itis.gov">161989</taxonId>
+                                  </taxonomicClassification>
+                                </taxonomicClassification>
+                              </taxonomicClassification>
+                            </taxonomicClassification>
+                          </taxonomicClassification>
+                        </taxonomicClassification>
+                      </taxonomicClassification>
+                    </taxonomicClassification>
+                  </taxonomicClassification>
+                </taxonomicClassification>
+              </taxonomicClassification>
+            </taxonomicClassification>
+          </taxonomicClassification>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankName>kingdom</taxonRankName>
+          <taxonRankValue>Animalia</taxonRankValue>
+          <commonName>animals</commonName>
+          <taxonId provider="https://itis.gov">202423</taxonId>
+          <taxonomicClassification>
+            <taxonRankName>subkingdom</taxonRankName>
+            <taxonRankValue>Bilateria</taxonRankValue>
+            <commonName>triploblasts</commonName>
+            <taxonId provider="https://itis.gov">914154</taxonId>
+            <taxonomicClassification>
+              <taxonRankName>infrakingdom</taxonRankName>
+              <taxonRankValue>Deuterostomia</taxonRankValue>
+              <taxonId provider="https://itis.gov">914156</taxonId>
+              <taxonomicClassification>
+                <taxonRankName>phylum</taxonRankName>
+                <taxonRankValue>Chordata</taxonRankValue>
+                <commonName>chordates</commonName>
+                <taxonId provider="https://itis.gov">158852</taxonId>
+                <taxonomicClassification>
+                  <taxonRankName>subphylum</taxonRankName>
+                  <taxonRankValue>Vertebrata</taxonRankValue>
+                  <commonName>vertebrates</commonName>
+                  <taxonId provider="https://itis.gov">331030</taxonId>
+                  <taxonomicClassification>
+                    <taxonRankName>infraphylum</taxonRankName>
+                    <taxonRankValue>Gnathostomata</taxonRankValue>
+                    <taxonId provider="https://itis.gov">914179</taxonId>
+                    <taxonomicClassification>
+                      <taxonRankName>superclass</taxonRankName>
+                      <taxonRankValue>Actinopterygii</taxonRankValue>
+                      <commonName>ray-finned fishes</commonName>
+                      <commonName>spiny rayed fishes</commonName>
+                      <taxonId provider="https://itis.gov">161061</taxonId>
+                      <taxonomicClassification>
+                        <taxonRankName>class</taxonRankName>
+                        <taxonRankValue>Teleostei</taxonRankValue>
+                        <taxonId provider="https://itis.gov">161105</taxonId>
+                        <taxonomicClassification>
+                          <taxonRankName>superorder</taxonRankName>
+                          <taxonRankValue>Ostariophysi</taxonRankValue>
+                          <taxonId provider="https://itis.gov">162845</taxonId>
+                          <taxonomicClassification>
+                            <taxonRankName>order</taxonRankName>
+                            <taxonRankValue>Cypriniformes</taxonRankValue>
+                            <commonName>minnows</commonName>
+                            <commonName>suckers</commonName>
+                            <taxonId provider="https://itis.gov">162846</taxonId>
+                            <taxonomicClassification>
+                              <taxonRankName>superfamily</taxonRankName>
+                              <taxonRankValue>Cyprinoidea</taxonRankValue>
+                              <taxonId provider="https://itis.gov">638796</taxonId>
+                              <taxonomicClassification>
+                                <taxonRankName>family</taxonRankName>
+                                <taxonRankValue>Leuciscidae</taxonRankValue>
+                                <taxonId provider="https://itis.gov">1198935</taxonId>
+                                <taxonomicClassification>
+                                  <taxonRankName>subfamily</taxonRankName>
+                                  <taxonRankValue>Pogonichthyinae</taxonRankValue>
+                                  <taxonId provider="https://itis.gov">1198937</taxonId>
+                                  <taxonomicClassification>
+                                    <taxonRankName>genus</taxonRankName>
+                                    <taxonRankValue>Rhinichthys</taxonRankValue>
+                                    <commonName>riffle daces</commonName>
+                                    <taxonId provider="https://itis.gov">163381</taxonId>
+                                    <taxonomicClassification>
+                                      <taxonRankName>species</taxonRankName>
+                                      <taxonRankValue>Rhinichthys osculus</taxonRankValue>
+                                      <commonName>Speckled Dace</commonName>
+                                      <taxonId provider="https://itis.gov">163387</taxonId>
+                                    </taxonomicClassification>
+                                  </taxonomicClassification>
+                                </taxonomicClassification>
+                              </taxonomicClassification>
+                            </taxonomicClassification>
+                          </taxonomicClassification>
+                        </taxonomicClassification>
+                      </taxonomicClassification>
+                    </taxonomicClassification>
+                  </taxonomicClassification>
+                </taxonomicClassification>
+              </taxonomicClassification>
+            </taxonomicClassification>
+          </taxonomicClassification>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankName>kingdom</taxonRankName>
+          <taxonRankValue>Animalia</taxonRankValue>
+          <commonName>animals</commonName>
+          <taxonId provider="https://itis.gov">202423</taxonId>
+          <taxonomicClassification>
+            <taxonRankName>subkingdom</taxonRankName>
+            <taxonRankValue>Bilateria</taxonRankValue>
+            <commonName>triploblasts</commonName>
+            <taxonId provider="https://itis.gov">914154</taxonId>
+            <taxonomicClassification>
+              <taxonRankName>infrakingdom</taxonRankName>
+              <taxonRankValue>Deuterostomia</taxonRankValue>
+              <taxonId provider="https://itis.gov">914156</taxonId>
+              <taxonomicClassification>
+                <taxonRankName>phylum</taxonRankName>
+                <taxonRankValue>Chordata</taxonRankValue>
+                <commonName>chordates</commonName>
+                <taxonId provider="https://itis.gov">158852</taxonId>
+                <taxonomicClassification>
+                  <taxonRankName>subphylum</taxonRankName>
+                  <taxonRankValue>Vertebrata</taxonRankValue>
+                  <commonName>vertebrates</commonName>
+                  <taxonId provider="https://itis.gov">331030</taxonId>
+                  <taxonomicClassification>
+                    <taxonRankName>infraphylum</taxonRankName>
+                    <taxonRankValue>Gnathostomata</taxonRankValue>
+                    <taxonId provider="https://itis.gov">914179</taxonId>
+                    <taxonomicClassification>
+                      <taxonRankName>superclass</taxonRankName>
+                      <taxonRankValue>Actinopterygii</taxonRankValue>
+                      <commonName>ray-finned fishes</commonName>
+                      <commonName>spiny rayed fishes</commonName>
+                      <taxonId provider="https://itis.gov">161061</taxonId>
+                      <taxonomicClassification>
+                        <taxonRankName>class</taxonRankName>
+                        <taxonRankValue>Teleostei</taxonRankValue>
+                        <taxonId provider="https://itis.gov">161105</taxonId>
+                        <taxonomicClassification>
+                          <taxonRankName>superorder</taxonRankName>
+                          <taxonRankValue>Ostariophysi</taxonRankValue>
+                          <taxonId provider="https://itis.gov">162845</taxonId>
+                          <taxonomicClassification>
+                            <taxonRankName>order</taxonRankName>
+                            <taxonRankValue>Cypriniformes</taxonRankValue>
+                            <commonName>minnows</commonName>
+                            <commonName>suckers</commonName>
+                            <taxonId provider="https://itis.gov">162846</taxonId>
+                            <taxonomicClassification>
+                              <taxonRankName>superfamily</taxonRankName>
+                              <taxonRankValue>Cyprinoidea</taxonRankValue>
+                              <taxonId provider="https://itis.gov">638796</taxonId>
+                              <taxonomicClassification>
+                                <taxonRankName>family</taxonRankName>
+                                <taxonRankValue>Leuciscidae</taxonRankValue>
+                                <taxonId provider="https://itis.gov">1198935</taxonId>
+                                <taxonomicClassification>
+                                  <taxonRankName>subfamily</taxonRankName>
+                                  <taxonRankValue>Laviniinae</taxonRankValue>
+                                  <taxonId provider="https://itis.gov">1198941</taxonId>
+                                  <taxonomicClassification>
+                                    <taxonRankName>genus</taxonRankName>
+                                    <taxonRankValue>Ptychocheilus</taxonRankValue>
+                                    <commonName>pikeminnows</commonName>
+                                    <taxonId provider="https://itis.gov">163522</taxonId>
+                                    <taxonomicClassification>
+                                      <taxonRankName>species</taxonRankName>
+                                      <taxonRankValue>Ptychocheilus grandis</taxonRankValue>
+                                      <commonName>Sacramento squawfish</commonName>
+                                      <commonName>Sacramento Pikeminnow</commonName>
+                                      <taxonId provider="https://itis.gov">163524</taxonId>
+                                    </taxonomicClassification>
+                                  </taxonomicClassification>
+                                </taxonomicClassification>
+                              </taxonomicClassification>
+                            </taxonomicClassification>
+                          </taxonomicClassification>
+                        </taxonomicClassification>
+                      </taxonomicClassification>
+                    </taxonomicClassification>
+                  </taxonomicClassification>
+                </taxonomicClassification>
+              </taxonomicClassification>
+            </taxonomicClassification>
+          </taxonomicClassification>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankName>kingdom</taxonRankName>
+          <taxonRankValue>Animalia</taxonRankValue>
+          <commonName>animals</commonName>
+          <taxonId provider="https://itis.gov">202423</taxonId>
+          <taxonomicClassification>
+            <taxonRankName>subkingdom</taxonRankName>
+            <taxonRankValue>Bilateria</taxonRankValue>
+            <commonName>triploblasts</commonName>
+            <taxonId provider="https://itis.gov">914154</taxonId>
+            <taxonomicClassification>
+              <taxonRankName>infrakingdom</taxonRankName>
+              <taxonRankValue>Deuterostomia</taxonRankValue>
+              <taxonId provider="https://itis.gov">914156</taxonId>
+              <taxonomicClassification>
+                <taxonRankName>phylum</taxonRankName>
+                <taxonRankValue>Chordata</taxonRankValue>
+                <commonName>chordates</commonName>
+                <taxonId provider="https://itis.gov">158852</taxonId>
+                <taxonomicClassification>
+                  <taxonRankName>subphylum</taxonRankName>
+                  <taxonRankValue>Vertebrata</taxonRankValue>
+                  <commonName>vertebrates</commonName>
+                  <taxonId provider="https://itis.gov">331030</taxonId>
+                  <taxonomicClassification>
+                    <taxonRankName>infraphylum</taxonRankName>
+                    <taxonRankValue>Gnathostomata</taxonRankValue>
+                    <taxonId provider="https://itis.gov">914179</taxonId>
+                    <taxonomicClassification>
+                      <taxonRankName>superclass</taxonRankName>
+                      <taxonRankValue>Actinopterygii</taxonRankValue>
+                      <commonName>ray-finned fishes</commonName>
+                      <commonName>spiny rayed fishes</commonName>
+                      <taxonId provider="https://itis.gov">161061</taxonId>
+                      <taxonomicClassification>
+                        <taxonRankName>class</taxonRankName>
+                        <taxonRankValue>Teleostei</taxonRankValue>
+                        <taxonId provider="https://itis.gov">161105</taxonId>
+                        <taxonomicClassification>
+                          <taxonRankName>superorder</taxonRankName>
+                          <taxonRankValue>Acanthopterygii</taxonRankValue>
+                          <taxonId provider="https://itis.gov">166082</taxonId>
+                          <taxonomicClassification>
+                            <taxonRankName>order</taxonRankName>
+                            <taxonRankValue>Perciformes</taxonRankValue>
+                            <commonName>perch-like fishes</commonName>
+                            <taxonId provider="https://itis.gov">167640</taxonId>
+                            <taxonomicClassification>
+                              <taxonRankName>suborder</taxonRankName>
+                              <taxonRankValue>Labroidei</taxonRankValue>
+                              <commonName>parrotfishes</commonName>
+                              <commonName>rainbowfishes</commonName>
+                              <commonName>wrasses</commonName>
+                              <taxonId provider="https://itis.gov">170476</taxonId>
+                              <taxonomicClassification>
+                                <taxonRankName>family</taxonRankName>
+                                <taxonRankValue>Embiotocidae</taxonRankValue>
+                                <commonName>surf perches</commonName>
+                                <commonName>surfperches</commonName>
+                                <taxonId provider="https://itis.gov">169735</taxonId>
+                                <taxonomicClassification>
+                                  <taxonRankName>genus</taxonRankName>
+                                  <taxonRankValue>Hysterocarpus</taxonRankValue>
+                                  <commonName>tule perches</commonName>
+                                  <taxonId provider="https://itis.gov">169762</taxonId>
+                                  <taxonomicClassification>
+                                    <taxonRankName>species</taxonRankName>
+                                    <taxonRankValue>Hysterocarpus traskii</taxonRankValue>
+                                    <commonName>tule perch</commonName>
+                                    <taxonId provider="https://itis.gov">553322</taxonId>
+                                  </taxonomicClassification>
+                                </taxonomicClassification>
+                              </taxonomicClassification>
+                            </taxonomicClassification>
+                          </taxonomicClassification>
+                        </taxonomicClassification>
+                      </taxonomicClassification>
+                    </taxonomicClassification>
+                  </taxonomicClassification>
+                </taxonomicClassification>
+              </taxonomicClassification>
+            </taxonomicClassification>
+          </taxonomicClassification>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Catostomus occidentalis</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Mylopharodon conocephalus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Hypomesus nipponensis</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Gambusia affinis</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Cottus asper</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Cottus gulosus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Lepomis macrochirus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Lepomis microlophus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Lepomis cyanellus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Lepomis gibbosus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Notemigonus crysoleucas</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Menidia beryllina</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Micropterus dolomieu</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Micropterus salmoides</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Micropterus punctulatus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Pomoxis annularis</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Lavinia exilicauda</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Lavinia symmetricus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Pogonichthys macrolepidotus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Dorosoma petenense</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Alosa sapidissima</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Cyprinus carpio</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Pimephales promelas</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Cyprinella lutrensis</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Ameiurus catus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Entosphenus tridentatus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Oncorhynchus gorbuscha</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Micropterus</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Ictaluridae</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Petromyzontidae</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Cyprinidae</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Cottidae</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Centrarchidae</taxonRankValue>
+        </taxonomicClassification>
+        <taxonomicClassification>
+          <taxonRankValue>Salmonidae</taxonRankValue>
+        </taxonomicClassification>
+      </taxonomicCoverage>
+    </coverage>
+    <maintenance>
+      <description>annually</description>
+    </maintenance>
+    <contact>
+      <individualName>
+        <givenName>Jeff</givenName>
+        <surName>Jenkins</surName>
+      </individualName>
+      <organizationName>California Department of Water Resources</organizationName>
+      <electronicMailAddress>Jeff.Jenkins@water.ca.gov</electronicMailAddress>
+    </contact>
+    <contact>
+      <individualName>
+        <givenName>Casey</givenName>
+        <surName>Campos</surName>
+      </individualName>
+      <organizationName>California Department of Water Resources</organizationName>
+      <electronicMailAddress>Casey.Campos@water.ca.gov</electronicMailAddress>
+    </contact>
+    <methods>
+      <methodStep>
+        <description>
+          <para>
+    Study area and purpose
+  </para>
+          <para>
+    Beach seine surveys are conducted by the California Department of
+    Water Resources (DWR) on the lower Feather River, California, to
+    document the species composition, distribution, relative abundance
+    and migration timing of fishes in the river. The surveys began in
+    the late 1990s and supplement rotary screw trap monitoring, which
+    operates at fixed locations and is less effective at capturing
+    larger juvenile salmonids. Juvenile Chinook salmon and steelhead are
+    the target species; the presence of other native fishes (for example
+    Sacramento splittail, sculpins, hardhead and Sacramento sucker) and
+    of predator species such as largemouth bass is also documented.
+  </para>
+          <para>
+    The study area extends from the Fish Barrier Dam at river mile (RM)
+    67 to the confluence with the Sacramento River near Verona (RM 0).
+    The low flow channel (LFC) extends from the Fish Barrier Dam to the
+    Thermalito Afterbay Outlet (RM 59), and the high flow channel (HFC)
+    extends from the outlet to the Sacramento River. The Yuba River (RM
+    27) and Bear River (RM 12) are the main tributaries below the
+    outlet; the HFC downstream of the lower Yuba River is recorded
+    separately in the data. Sites in this dataset span RM 12.5 to 66.5.
+  </para>
+          <para>
+    Sampling design
+  </para>
+          <para>
+    Generally, the same seine haul sites are revisited each month. When
+    changes in flow make this impossible, sites that can be sampled
+    effectively under existing conditions are used instead. Within each
+    channel, crews attempt to sample at regular intervals along the
+    length of the river. The lowermost 20 miles of river are
+    under-sampled because the channel is difficult to sample and to
+    navigate by boat under extremely low flows and high flows, therefore
+    only utilized as additional sites during moderate flows.
+  </para>
+          <para>
+    Field sampling
+  </para>
+          <para>
+    The primary gear is a 50-foot beach seine, 5 feet tall, with
+    3/16-inch mesh and a 4-foot bag; other seine lengths (10, 25, 39 and
+    100 feet) have been used in some periods. Two techniques are used
+    (Hahn et al. 2007). The box or ramp technique is used at boat ramps
+    and other closed-in, backwater-type habitat: the crew deploys the
+    seine parallel to the shore and then hauls it up the ramp until only
+    the bag remains in the water. The sweeping technique is used along
+    shorelines and in open habitat such as riffles and glides: the crew
+    stretches the seine out from the shore, sweeps it downstream and
+    then brings it to shore. The start and end points of a haul are
+    chosen to give the best possible haul for the depth, velocity and
+    shape of the area. In both techniques, fish are herded into the bag,
+    kept in water and transferred to holding containers.
+  </para>
+          <para>
+    For each haul, the crew records the date, time, location and crew,
+    water temperature, weather, and the dimensions of the haul (length,
+    width and average depth). The location is also recorded as side
+    channel, main channel or backwater, bank (river right or river left)
+    and position (upstream, downstream or cross-current). A rating of
+    how the haul went is recorded: good (the haul goes smoothly), fair
+    (the haul goes relatively smoothly but has to be stopped once or
+    twice to free snags or remove rocks or debris), or poor (the haul
+    goes poorly, with numerous stops and plenty of opportunity for fish
+    to escape, but is completed). A haul that cannot be completed is
+    recorded as no sample taken. After a poor haul, an additional haul
+    may be made.
+  </para>
+          <para>
+    Habitat in the sampled area is recorded visually. Substrate classes
+    are fine (small gravel, 0-50 mm), small (medium gravel, 50-150 mm),
+    medium (large cobble, 150-300 mm), boulder (greater than 300 mm) and
+    pavement (boat ramp). Cover classes are no apparent cover, small
+    instream objects and woody debris, large instream objects and woody
+    debris, overhead objects, submerged aquatic vegetation and undercut
+    bank. More than one substrate and cover class can be recorded for a
+    haul, and the order recorded does not indicate dominance. The stream
+    feature is recorded as riffle, run, glide or pool. Free-text
+    comments are also recorded.
+  </para>
+          <para>
+    Fish processing
+  </para>
+          <para>
+    Fish are processed in order of sensitivity, with salmonids first.
+    Fish that cannot be identified to species are identified to the
+    lowest taxonomic level possible. After each haul, a subsample of up
+    to 50 fish of each salmonid species or run is measured (fork length
+    to the nearest millimeter) and weighed (to the nearest 0.1 g if at
+    least 40 mm fork length; weights are not collected during windy or
+    heavy rain conditions). Up to 20 fish of each non-salmonid species
+    are measured but not weighed. The remaining fish are counted and
+    released. Measured salmonids are assigned a life stage from external
+    characteristics: yolk-sac fry (yolk sac clearly visible), fry (yolk
+    sac not fully absorbed), parr (darkly pigmented with dark oval parr
+    marks, yolk sac absorbed), intermediate (between parr and smolt,
+    with fading parr marks and some scale loss) and smolt (parr marks
+    faded or absent, bright silver color and heavy scale loss). Chinook
+    salmon are assigned to a run using the length-at-date criteria of
+    the Sacramento River Daily Length Table (Greene 1992). Fish with a
+    clipped adipose fin are recorded. All fish are released back to the
+    river.
+  </para>
+          <para>
+    Data sources and compilation
+  </para>
+          <para>
+    Data are compiled from three sources: a spreadsheet of individual
+    fish captured in 1997-2001, a spreadsheet of seine data for
+    2008-2014, and an Access database for 2015 to 2025. Observations in
+    1997-2001 are one row per individual fish; later periods record a
+    count for each species and length. Data for 2002-2007 and 2010-2012
+    are not included.
+  </para>
+          <para>
+    Data cleaning
+  </para>
+          <para>
+    All cleaning is scripted and is available in the project repository
+    (https://github.com/Healthy-Rivers-and-Landscapes-Science/feather-river/edi-seine).
+    The main steps are:
+  </para>
+          <para>
+    Known limitations
+  </para>
+          <para>
+    For 2015 onward, the “distance out” measurement recorded in the
+    database is the haul width; the separate bs-width field is mostly
+    empty in that period and is not used. Seine area for these years is
+    therefore calculated from haul length, this width and average depth.
+    Because sites vary between visits, some sampling is targeted, and
+    the lowermost river miles are under-sampled, these data are not a
+    random or complete census of the fish community.
+  </para>
+          <para>
+    References
+  </para>
+          <para>
+    Greene, S. 1992. Daily fork-length table from data by Frank Fisher,
+    California Department of Fish and Game. California Department of
+    Water Resources, Environmental Services Department, Sacramento.
+  </para>
+          <para>
+    Hahn, P. K. J., Bailey, R. E., and Ritchie, A. 2007. Beach Seining.
+    Pages 267-324 in D.H. Johnson, B. M. Shrier, J. S. O’Neal, J. A.
+    Knutzen, X. Augerot, T. A. O’Neil, and T. N. Pearsons, editors.
+    American Fisheries Society (in association with State of the
+    Salmon), Bethesda, MD.
+  </para>
+        </description>
+      </methodStep>
+    </methods>
+  </dataset>
+  <additionalMetadata>
+    <metadata>
+      <emlEditor>
+        <app>EMLassemblyline</app>
+        <release>3.6.0</release>
+      </emlEditor>
+    </metadata>
+  </additionalMetadata>
+</eml:eml>

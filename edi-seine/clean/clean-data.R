@@ -238,10 +238,10 @@ seine_2008 <- raw_2008 |>
     length           = bs_start_length,
     width            = bs_close_width,
     distance_out     = bs_distance_out,
-    depth_avg          = bs_depth_1_2, #TODO need to understand this value
-   # depth_2          = bs_depth_full,#TODO need to understandt this value;
+    depth_avg          = bs_depth_1_2, #per Kassie and Ryon, this should be the average depth
+   # depth_2          = bs_depth_full,
     # MW: I am going to remove the full depth following the guidance from Kassie, Ryon for
-    # 2015-2025 data. bs_depth_1_2 should be the average depth.
+    # 2015-2025 data.
     stream_feature   = rpg_ru,
     location         = site_name
   ) |>
@@ -330,6 +330,10 @@ seine_accdb <- catch_clean |>
     location         = site_name,
     id               = NA_real_,
     weight           = weight_g,
+    # Per the data owner (Kassie Henley), for 2015-present the database's
+    # "distance out" measurement is the haul width. bs_close_width is mostly
+    # empty in this era, so it is not used.
+    width            = bs_distance_out,
     comments         = case_when(
       !is.na(comments.y) & !is.na(comments.x) ~ paste(comments.y, comments.x, sep = "; "),
       !is.na(comments.y)                      ~ comments.y,
@@ -340,7 +344,6 @@ seine_accdb <- catch_clean |>
   rename(
     water_temp   = temperature,
     length       = bs_start_length,
-    width        = bs_close_width,
     distance_out = bs_distance_out,
     depth_avg      = bs_depth_1_2 # this is the average
     #depth_2      = bs_depth_full # remove
@@ -571,7 +574,7 @@ river_mile_manual_crosswalk <- tibble::tribble(
   "d/s end of big hole islands",                        'Vance',    NA_character_,
   "bend backwater (562)",                               'Honcut Creek',    NA_character_,
   "GOOSE Riffle",                                       'Goose Riffle',    NA_character_,
-  "Unit 26A",                                           'Eye Riffle',    NA_character_,# TODO
+  "Unit 26A",                                           'Eye Riffle',    NA_character_,
   "Vance Avenue",                                       'Vance',    NA_character_,
   "Vance East Main RL",                                 'Vance',    NA_character_,
   "Upper Heringer",                                     'Herringer',    NA_character_,
@@ -734,7 +737,18 @@ all_seine_clean <- all_seine_combined |>
   # species b is all NA for every other column except count of 1
   filter(species != "b") |>
   left_join(location_river_mile_lookup, by = "location") |>
-  mutate(location = river_mile_site) |> View()
+  mutate(location = river_mile_site) |>
+  # Channel is defined from river mile (replaces the source `channel` field,
+  # which is only populated for 2015-2025). The low flow channel (LFC) runs from
+  # the Fish Barrier Dam (RM 67) to the Thermalito Afterbay Outlet (RM 59); the
+  # high flow channel (HFC) runs from the outlet down to the Sacramento River;
+  # HFC downstream of the lower Yuba River (RM 27) is recorded separately as
+  # "HFC DS LYR". Rows with no resolved river mile get NA.
+  mutate(channel = if_else(
+    is.na(river_mile), NA_character_,
+    if_else(river_mile >= 59, "LFC",
+            if_else(river_mile >= 27, "HFC", "HFC DS LYR"))
+  )) |>
   filter(!gear_type %in% c("NETS", "EF_SE", "EF-SE")) |>
   # Sample IDs are only unique WITHIN a source database: the 1997-2001 seine
   # IDs (2-686), 2008-2014 sample IDs (53-349) and 2015-2025 sample IDs
@@ -783,7 +797,7 @@ all_seine_clean <- all_seine_combined |>
   mutate(
     adipose_clipped = case_when(
       str_detect(species_clean, "Tagged") ~ TRUE,
-      str_detect(species_clean, "\\(ad clipped\\)") ~ TRUE,
+      str_detect(species_clean, "\\(ad[- ]clipped\\)") ~ TRUE, # e.g. CHNSC -> "(ad-clipped)"
       str_detect(species_clean, "^Chinook Salmon|^Steelhead Trout") ~ FALSE, # NOTE: the above statement overrides this. If steelhead
       # trout is adipose clipped, it will show up in final dataset as o. mykiss clipped
       TRUE ~ NA
@@ -818,8 +832,9 @@ all_seine_clean <- all_seine_combined |>
          -cover_1, -cover_2, -cover_3, -id, -source,
          -species_clean, -species_final,
          -depth_dist_1, -depth_dist_2,
-         -river_mile_site_id, -id_note,
-         -latitude, -longitude, -year) |>
+         -river_mile_site, -river_mile_site_id, -id_note,
+         -latitude, -longitude, -year,
+         -gear_type, -secchi) |>
   # there are 37 rows with NA date and sample_id. These are being removed.
   filter(!is.na(date))
 

@@ -1,4 +1,5 @@
 givenName,middleInitial,surName,organizationName,electronicMailAddress,userId,role,projectTitle,fundingAgency,fundingNumber
 Ryon,,Kurth,California Department of Water Resources,Ryon.Kurth@water.ca.gov,,creator,,,
-Kassie,,Henley,TODO,TODO,,creator,,,
-Ryon,,Kurth,California Department of Water Resources,Ryon.Kurth@water.ca.gov,,contact,,,
+Kassie,,Henley,California Department of Water Resources,Kassie.Henley@water.ca.gov,,creator,,,
+Jeff,,Jenkins,California Department of Water Resources,Jeff.Jenkins@water.ca.gov,,contact,,,
+Casey,,Campos,California Department of Water Resources,Casey.Campos@water.ca.gov,,contact,,,

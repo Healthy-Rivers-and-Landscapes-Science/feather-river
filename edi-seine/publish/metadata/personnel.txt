@@ -1,3 +1,5 @@
 givenName	middleInitial	surName	organizationName	electronicMailAddress	userId	role	projectTitle	fundingAgency	fundingNumber
-Ryon	NA	Kurth	California Department of Water Resources	Ryon.Kurth@water.ca.gov		NA 	creator		NA	NA	NA
-Kassie	NA	Henley	California Department of Water Resources	Kassie.Henley@water.ca.gov	NA	creator		NA	NA	NA
+Ryon	NA	Kurth	California Department of Water Resources	Ryon.Kurth@water.ca.gov	NA	creator	NA	NA	NA
+Kassie	NA	Henley	California Department of Water Resources	Kassie.Henley@water.ca.gov	NA	creator	NA	NA	NA
+Jeff	NA	Jenkins	California Department of Water Resources	Jeff.Jenkins@water.ca.gov	NA	contact	NA	NA	NA
+Casey	NA	Campos	California Department of Water Resources	Casey.Campos@water.ca.gov	NA	contact	NA	NA	NA

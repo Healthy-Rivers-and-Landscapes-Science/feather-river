@@ -12,9 +12,9 @@ all_seine_clean <- read_csv(
 qc_data <- all_seine_clean |>
   mutate(
     era = case_when(
-      year <= 2001 ~ "1997-2001",
-      year <= 2014 ~ "2008-2014",
-      !is.na(year) ~ "2015-2025",
+      year(date) <= 2001 ~ "1997-2001",
+      year(date) <= 2014 ~ "2008-2014",
+      !is.na(year(date)) ~ "2015-2025",
       TRUE         ~ NA_character_
     )
   )
@@ -24,7 +24,7 @@ qc_data <- all_seine_clean |>
 # for 2008 onward - they are deliberately NOT combined, so expect each to be
 # NA for the eras that don't record it.
 continuous_vars <- c(
-  "water_temp", "secchi", "fork_length", "weight",
+  "water_temp", "fork_length", "weight",
   "depth_1", "depth_2", "depth_avg",
   "length", "width", "distance_out", "sample_area",
   "count", "river_mile"
@@ -65,15 +65,8 @@ qc_flags <- qc_data |>
     invalid_width       = !is.na(width) & width <= 0,
     invalid_sample_area = !is.na(sample_area) & sample_area <= 0,
 
-    # secchi is a depth reading, so non-negative
-    invalid_secchi = !is.na(secchi) & secchi < 0,
-
     # channel should only ever be the two named channels (or NA pre-2015)
     unexpected_channel = !is.na(channel) & !channel %in% c("HFC", "LFC", "HFC DS LYR"),
-
-    # gear_type should be exactly SEIN post-cleaning (NETS/EF_SE/EF-SE are
-    # removed in clean-data.R)
-    unexpected_gear_type = gear_type != "SEIN",
 
     # a species record with a non-positive count isn't meaningful
     invalid_count = !is.na(species) & !is.na(count) & count <= 0,
@@ -89,8 +82,8 @@ qc_flags <- qc_data |>
 flag_cols <- c(
   "missing_date", "missing_location",
   "invalid_depth", "invalid_water_temp", "invalid_fork_length", "invalid_weight",
-  "invalid_length", "invalid_width", "invalid_sample_area", "invalid_secchi",
-  "unexpected_channel", "unexpected_gear_type", "invalid_count",
+  "invalid_length", "invalid_width", "invalid_sample_area",
+  "unexpected_channel", "invalid_count",
   "date_out_of_range", "missing_river_mile"
 )
 

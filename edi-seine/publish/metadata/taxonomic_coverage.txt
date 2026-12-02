@@ -1,41 +1,43 @@
 name	name_type	name_resolved	authority_system	authority_id
-chinook salmon		common	Oncorhynchus tshawytscha	ITIS	161980
-o. mykiss		common	Oncorhynchus mykiss		ITIS	161989
-speckled dace		common	Rhinichthys osculus		ITIS	163387
-sacramento pikeminnow	common	Ptychocheilus grandis		ITIS	163524
-tule perch		common	Hysterocarpus traskii		ITIS	553322
-sacramento sucker	common	Catostomus occidentalis		
-hardhead		common	Mylopharodon conocephalus		
-wakasagi		common	Hypomesus nipponensis		
-western mosquitofish	common	Gambusia affinis		
-prickly sculpin		common	Cottus asper		
-riffle sculpin		common	Cottus gulosus		
-bluegill		common	Lepomis macrochirus		
-redear sunfish		common	Lepomis microlophus		
-green sunfish		common	Lepomis cyanellus		
-pumpkinseed		common	Lepomis gibbosus		
-golden shiner		common	Notemigonus crysoleucas		
-inland silverside	common	Menidia beryllina		
-small mouth bass	common	Micropterus dolomieu		
-large mouth bass	common	Micropterus salmoides		
-spotted bass		common	Micropterus punctulatus		
-white crappie		common	Pomoxis annularis		
-hitch			common	Lavinia exilicauda		
-california roach	common	Lavinia symmetricus		
-sacramento splittail	common	Pogonichthys macrolepidotus		
-threadfin shad		common	Dorosoma petenense		
-american shad		common	Alosa sapidissima		
-common carp		common	Cyprinus carpio		
-fathead minnow		common	Pimephales promelas		
-red shiner		common	Cyprinella lutrensis		
-white catfish		common	Ameiurus catus		
-pacific lamprey		common	Entosphenus tridentatus		
-pink salmon		common	Oncorhynchus gorbuscha		
-unidentified juvenile bass (micropterus sp.)	common	Micropterus		
-unidentified ictalurid (catfish or bullhead)	common	Ictaluridae		
-unidentified juvenile lamprey	common	Petromyzontidae		
-unidentified juvenile minnow	common	Cyprinidae		
-unidentified juvenile sculpin	common	Cottidae		
-unidentified juvenile non-micropterus sunfish	common	Centrarchidae		
-unidentified sunfish	common	Centrarchidae		
-unidentified salmonid	common	Salmonidae		
+chinook salmon	common	Oncorhynchus tshawytscha	ITIS	161980
+o. mykiss	common	Oncorhynchus mykiss	ITIS	161989
+speckled dace	common	Rhinichthys osculus	ITIS	163387
+sacramento pikeminnow	common	Ptychocheilus grandis	ITIS	163524
+tule perch	common	Hysterocarpus traskii	ITIS	553322
+sacramento sucker	common	Catostomus occidentalis	ITIS	163908
+hardhead	common	Mylopharodon conocephalus	ITIS	163587
+wakasagi	common	Hypomesus nipponensis	ITIS	162033
+western mosquitofish	common	Gambusia affinis	ITIS	165878
+prickly sculpin	common	Cottus asper	ITIS	167233
+riffle sculpin	common	Cottus gulosus	ITIS	167234
+bluegill	common	Lepomis macrochirus	ITIS	168141
+redear sunfish	common	Lepomis microlophus	ITIS	168154
+green sunfish	common	Lepomis cyanellus	ITIS	168132
+pumpkinseed	common	Lepomis gibbosus	ITIS	168144
+golden shiner	common	Notemigonus crysoleucas	ITIS	163368
+inland silverside	common	Menidia beryllina	ITIS	165993
+small mouth bass	common	Micropterus dolomieu	ITIS	550562
+large mouth bass	common	Micropterus salmoides	ITIS	168160
+spotted bass	common	Micropterus punctulatus	ITIS	168161
+white crappie	common	Pomoxis annularis	ITIS	168166
+hitch	common	Lavinia exilicauda	ITIS	163569
+california roach	common	Hesperoleucus symmetricus	ITIS	163565
+sacramento splittail	common	Pogonichthys macrolepidotus	ITIS	163603
+threadfin shad	common	Dorosoma petenense	ITIS	161738
+american shad	common	Alosa sapidissima	ITIS	161702
+common carp	common	Cyprinus carpio	ITIS	163344
+fathead minnow	common	Pimephales promelas	ITIS	163517
+red shiner	common	Cyprinella lutrensis	ITIS	163792
+white catfish	common	Ameiurus catus	ITIS	164037
+pacific lamprey	common	Entosphenus tridentatus	ITIS	159699
+pink salmon	common	Oncorhynchus gorbuscha	ITIS	161975
+unidentified juvenile bass (micropterus sp.)	common	Micropterus	ITIS	168158
+unidentified ictalurid (catfish or bullhead)	common	Ictaluridae	ITIS	163995
+unidentified juvenile lamprey	common	Petromyzontidae	ITIS	159697
+unidentified juvenile minnow	common	Cyprinidae	ITIS	163342
+unidentified juvenile sculpin	common	Cottidae	ITIS	167196
+unidentified juvenile non-micropterus sunfish	common	Centrarchidae	ITIS	168093
+unidentified sunfish	common	Centrarchidae	ITIS	168093
+unidentified salmonid	common	Salmonidae	ITIS	161931
+sacramento pikeminnow or hardhead	common	Cyprinidae	ITIS	163342
+unidentified juvenile fish	common	Actinopterygii	ITIS	161061
