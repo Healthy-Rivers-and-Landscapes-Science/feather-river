@@ -131,7 +131,7 @@ dir.create(fig_dir, showWarnings = FALSE, recursive = TRUE)
 era_colors <- c("1997-2001" = "#2a78d6", "2008-2014" = "#eb6834", "2015-2025" = "#1baf7a")
 
 continuous_long <- qc_data |>
-  select(date, year, era, all_of(continuous_vars)) |>
+  select(date, era, all_of(continuous_vars)) |>
   pivot_longer(all_of(continuous_vars), names_to = "variable", values_to = "value") |>
   filter(!is.na(value))
 
@@ -238,19 +238,12 @@ ggsave(file.path(fig_dir, "qc_depth_fields.png"), p_depth,
 ### Coverage summaries ----
 
 cat("\nDate range:", as.character(range(all_seine_clean$date, na.rm = TRUE)), "\n")
-cat("Years covered:", paste(range(all_seine_clean$year, na.rm = TRUE), collapse = "-"), "\n")
 
 cat("\nRows by era:\n")
 print(count(qc_data, era))
 
 cat("\nRows by channel:\n")
 print(count(all_seine_clean, channel, sort = TRUE))
-
-cat("\nRows by gear_type:\n")
-print(count(all_seine_clean, gear_type, sort = TRUE))
-
-cat("\nRiver mile match rate (share of rows with a resolved river_mile):\n")
-print(mean(!is.na(all_seine_clean$river_mile)))
 
 cat("\nNon-NA coverage of each continuous variable, by era:\n")
 print(
@@ -262,3 +255,4 @@ print(
 
 cat("\nTop 20 species by row count:\n")
 print(count(all_seine_clean, species, sort = TRUE), n = 20)
+
