@@ -323,7 +323,7 @@ seine_accdb <- catch_clean |>
     run              = NA_character_,
     seine_id         = NA_real_,
     secchi           = NA_real_,
-    sample_shape     = NA_character_, # TODO - double check this - do we have this value?
+    sample_shape     = NA_character_, # not recorded in the 2015-2025 database
     sample_area      = NA_real_,
     location         = site_name,
     id               = NA_real_,
@@ -819,7 +819,7 @@ all_seine_clean <- all_seine_combined |>
   # there are 37 rows with NA date and sample_id. These are being removed.
   filter(!is.na(date)) |>
   select(date, sample_id, location, river_mile, channel,
-        gear_size, survey_condition, n_hauls, length, width,
+        gear_size, sample_shape, survey_condition, n_hauls, length, width,
         depth_avg, depth_1, depth_2, sample_area,
         water_temp, stream_feature, substrate, cover,
         species, run, adipose_clipped, lifestage, count, fork_length, weight)

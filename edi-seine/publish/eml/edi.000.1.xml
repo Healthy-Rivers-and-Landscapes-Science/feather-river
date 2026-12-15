@@ -3430,8 +3430,9 @@
     fish captured in 1997-2001, a spreadsheet of seine data for
     2008-2014, and an Access database for 2015 to 2025. Observations in
     1997-2001 are one row per individual fish (count is 1); later
-    periods record a count for each species and length. Data for
-    2002-2007 and 2010-2012 are not included.
+    periods record a count for each species and length. The seine
+    technique (sweep, box or net) is recorded in the data for 1997-2001
+    only. Data for 2002-2007 and 2010-2012 are not included.
   </para>
           <para>
     Data cleaning
@@ -3480,8 +3481,8 @@
       <entityDescription>Fish catch (species, count, fork length, life stage) and associated sample habitat and water quality measurements for beach seine hauls on the lower Feather River. Each row is one species/length record from a seine haul; sample-level measurements are repeated across rows of the same sample.</entityDescription>
       <physical>
         <objectName>all_seine_clean.csv</objectName>
-        <size unit="bytes">12509568</size>
-        <authentication method="MD5">363fc49fa3bd818d1e17df7e6ca4b3b4</authentication>
+        <size unit="bytes">13070205</size>
+        <authentication method="MD5">c20a20dc3c005e0b090b9696a57ee4bc</authentication>
         <dataFormat>
           <textFormat>
             <numHeaderLines>1</numHeaderLines>
@@ -3602,6 +3603,24 @@
           <missingValueCode>
             <code>NA</code>
             <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>sample_shape</attributeName>
+          <attributeDefinition>Seine technique used for the haul, as coded in the source data: 'sweep seine technique' (the seine is stretched out from the shore, swept downstream and brought to shore), 'box seine technique' (the seine is deployed parallel to the shore and hauled up the ramp) or 'net'. Recorded in 1997-2001 data only.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Seine technique used for the haul, as coded in the source data: 'sweep seine technique' (the seine is stretched out from the shore, swept downstream and brought to shore), 'box seine technique' (the seine is deployed parallel to the shore and hauled up the ramp) or 'net'. Recorded in 1997-2001 data only.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded (2008-2025 data)</codeExplanation>
           </missingValueCode>
         </attribute>
         <attribute>
