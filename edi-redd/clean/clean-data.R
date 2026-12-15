@@ -166,7 +166,7 @@ write_csv(ground_redd_clean, here::here("edi-redd", "data", "clean", "ground_red
 # 2024/2025 ground workbooks only list redds that were found, so there is
 # nothing to build zeros from yet. Without it, a site with no row in
 # 2024/2025 can mean either "surveyed, no redds" or "not surveyed".
-published_dir <- here::here("edi-redd", "archive_of_edi_1802.4_and_earlier", "data")
+published_dir <- here::here("edi-redd", "data", "edi.1802.4")  # copy of the edi.1802.4 data tables
 published_cols <- names(read_csv(file.path(published_dir, "redd_observation_w_zeros.csv"),
                                  n_max = 0, show_col_types = FALSE))
 
@@ -241,8 +241,100 @@ if (length(off_100) > 0) {
   warning(length(off_100), " ground row(s) where the substrate percentages don't sum to 100")
 }
 
-dir.create(here::here("edi-redd", "data", "publish"), showWarnings = FALSE, recursive = TRUE)
-write_csv(ground_redd_observation, here::here("edi-redd", "data", "publish", "ground_redd_observation_2024_2025.csv"), na = "NA")
+#dir.create(here::here("edi-redd", "data", "publish"), showWarnings = FALSE, recursive = TRUE)
+#write_csv(ground_redd_observation, here::here("edi-redd", "data", "publish", "ground_redd_observation_2024_2025.csv"), na = "NA")
+
+### Append ground redds to the published redd_observation_w_zeros table ----
+
+# Prior publication (edi.1802.4, 2014-2023, including its zero-redd rows) with the
+# 2024-2025 ground redds added below it. The published rows are carried over
+# unchanged. Only ground redds are appended here: the drone redds and the
+# zero-redd rows built from the flight schedule are not part of this table.
+published_redd_observation <- read_csv(file.path(published_dir, "redd_observation_w_zeros.csv"),
+                                       show_col_types = FALSE)
+
+redd_observation_w_zeros <- bind_rows(published_redd_observation, ground_redd_observation)
+
+stopifnot(
+  identical(names(redd_observation_w_zeros), published_cols),
+  nrow(redd_observation_w_zeros) == nrow(published_redd_observation) + nrow(ground_redd_observation),
+  # the prior publication is untouched at the top of the table
+  isTRUE(all.equal(as.data.frame(redd_observation_w_zeros[seq_len(nrow(published_redd_observation)), ]),
+                   as.data.frame(published_redd_observation), check.attributes = FALSE)),
+  !anyNA(redd_observation_w_zeros$location),
+  !anyNA(redd_observation_w_zeros$date)
+)
+
+# the same redd (date, site, point) must not be in the table twice
+dup_redds <- redd_observation_w_zeros |>
+  filter(!is.na(longitude)) |>
+  count(date, location, longitude, latitude) |>
+  filter(n > 1)
+if (nrow(dup_redds) > 0) {
+  warning(nrow(dup_redds), " redd point(s) appear more than once in redd_observation_w_zeros - see dup_redds")
+}
+
+write_csv(redd_observation_w_zeros, here::here("edi-redd", "data", "publish", "redd_observation_w_zeros.csv"), na = "NA")
+
+### Append 2024-2025 ground survey weeks to the published survey_site_dates table ----
+
+# survey_site_dates.csv has one row per site per survey week (surveyed = TRUE),
+# with the start/end date of the survey WEEK (shared by every site surveyed that
+# week; e.g. 2023-09-26 to 2023-09-27), plus a surveyed = FALSE row for each site
+# that was not surveyed at all in a year.
+#
+# Survey weeks come from the week number in each ground redd's `survey_week`
+# label (2024: "... - Week 3-1"; 2025: "... - 3-2" = week 3, day 2): the dates
+# sharing a week number are one week, from the first to the last survey date.
+#
+# LIMITATION: the ground workbooks only list redds that were found, so a site is
+# only known to have been surveyed in a week when it has a redd that week.
+# Sites surveyed with no redds found, and sites not surveyed at all (the
+# surveyed = FALSE rows), cannot be told apart from the data and are NOT added;
+# the published 2014-2023 table got these from a hand-made record of which
+# sites were surveyed each week. So these rows are a lower bound.
+published_site_dates <- read_csv(file.path(published_dir, "survey_site_dates.csv"),
+                                 show_col_types = FALSE)
+
+ground_survey_weeks <- ground_redd_clean |>
+  mutate(week_number = as.integer(str_match(survey_week, "(?:Week )?(\\d+)-\\d+\\s*$")[, 2])) |>
+  group_by(year, week_number) |>
+  mutate(start_date = min(date), end_date = max(date)) |>
+  ungroup()
+
+stopifnot(!anyNA(ground_survey_weeks$week_number))
+
+# a week should be a few days and weeks should not overlap
+week_intervals <- ground_survey_weeks |> distinct(year, week_number, start_date, end_date) |> arrange(start_date)
+stopifnot(
+  all(as.integer(week_intervals$end_date - week_intervals$start_date) <= 6),
+  all(week_intervals$start_date[-1] > week_intervals$end_date[-nrow(week_intervals)])
+)
+
+ground_survey_site_dates <- ground_survey_weeks |>
+  transmute(year = as.numeric(year), location = edi_location, surveyed = TRUE, start_date, end_date) |>
+  distinct() |>
+  arrange(year, location, start_date)
+
+survey_site_dates <- bind_rows(published_site_dates, ground_survey_site_dates)
+
+stopifnot(
+  identical(names(survey_site_dates), names(published_site_dates)),
+  nrow(survey_site_dates) == nrow(published_site_dates) + nrow(ground_survey_site_dates),
+  !anyNA(ground_survey_site_dates$location)
+)
+if (any(ground_survey_site_dates$year %in% published_site_dates$year)) {
+  warning("ground survey weeks for a year that is already in the published survey_site_dates")
+}
+
+# every appended redd falls inside one of its site's survey weeks
+stopifnot(nrow(anti_join(
+  ground_redd_clean |> transmute(year = as.numeric(year), location = edi_location, date),
+  ground_survey_site_dates |> select(year, location, start_date, end_date),
+  by = join_by(year, location, between(date, start_date, end_date))
+)) == 0)
+
+write_csv(survey_site_dates, here::here("edi-redd", "data", "publish", "survey_site_dates.csv"), na = "NA")
 
 ### Compile clean flight route schedule ----
 
@@ -313,17 +405,15 @@ flight_schedule_2025 <- bind_rows(
   parse_flight_schedule_block(raw_flight_schedule_2025, cols = 1:26,  channel = "LFC"),
   parse_flight_schedule_block(raw_flight_schedule_2025, cols = 27:42, channel = "HFC")
 ) |>
-  mutate(redd_total_source = "flight schedule") |>
-  # TEMPORARY per-name fix, not a general rule: "Hatchery" is used for two
-  # different, adjacent stretches of river and reports two different
-  # non-zero redd totals on the same date depending on which flight route it
-  # falls under (e.g. 2025-09-24: 41 under "Top of Auditorium to Upper
-  # Cottonwood" vs 5 under "Upper Cottonwood to Table Mountain") - these are
-  # not duplicates of each other. Disambiguated by mission group until the
-  # actual sub-locations get proper names.
-  mutate(location = if_else(location == "Hatchery",
-                            paste0(mission_group, "-hatchery"),
-                            location))
+  mutate(redd_total_source = "flight schedule")
+# NOTE: "Hatchery" is flown under two flight routes ("Top of Auditorium to Upper
+# Cottonwood" and "Upper Cottonwood to Table Mountain"), each covering a different
+# stretch of the one Hatchery site, so on the same date it has two redd totals
+# (e.g. 2025-09-24: 41 + 5 = 46). The location name stays "Hatchery" (decision,
+# 2026-12: keep the name so the hatchery / upper hatchery survey-area polygons
+# don't have to be redrawn). The two rows are kept - one per route, told apart
+# by mission_group - and the site total for a date is their sum, which matches
+# the number of Hatchery redd points on every 2025 date.
 
 # 2024 schedule: dates only (no redd totals), so how many redds each flight
 # found is INFERRED from the redd points instead - the same location on the
@@ -413,10 +503,10 @@ flight_schedule_clean <- bind_rows(flight_schedule_2025, select(flight_schedule_
 
 # sanity checks - both should be empty/zero once the above is correct
 duplicate_schedule_rows <- flight_schedule_clean |>
-  count(location, channel_location, date) |>
+  count(location, channel_location, mission_group, date) |>
   filter(n > 1)
 if (nrow(duplicate_schedule_rows) > 0) {
-  warning(nrow(duplicate_schedule_rows), " location/channel/date combination(s) still have more than one redd_total - see duplicate_schedule_rows")
+  warning(nrow(duplicate_schedule_rows), " location/channel/mission/date combination(s) still have more than one redd_total - see duplicate_schedule_rows")
 }
 if (any(!format(flight_schedule_clean$date, "%Y") %in% c("2024", "2025"))) {
   warning("flight_schedule_clean has date(s) outside 2024/2025 - likely a column-pairing error")
@@ -464,8 +554,13 @@ st_write(
 # Only 0-count rows are added; anything >0 is already represented by actual
 # redd points above, so re-adding it here would double count. These rows have
 # no coordinates.
+# A location flown under more than one route on a date (Hatchery) is a zero only
+# if every route's total is 0, so total the routes first.
 zero_redd_rows <- flight_schedule_clean |>
-  filter(redd_total == 0) |>
+  group_by(location, channel_location, date) |>
+  filter(all(redd_total == 0, na.rm = FALSE), !anyNA(redd_total)) |>
+  slice(1) |>
+  ungroup() |>
   transmute(
     location, date,
     longitude = NA_real_,
@@ -491,3 +586,79 @@ drone_redd_clean <- bind_rows(drone_redd_clean, zero_redd_rows) |>
 
 write_csv(drone_redd_clean, here::here("edi-redd", "data", "clean", "drone_redd_clean.csv"))
 
+### Save the publish-ready drone survey table and the drone / ground shapefiles ----
+
+# Drone redds in the shape described by attributes_drone_redd_observation.csv:
+# one row per redd point, plus the flight-schedule zero-redd rows (no
+# coordinates, number_redds = 0). `location` is the published EDI name.
+drone_redd_observation <- drone_redd_clean |>
+  transmute(
+    date = as.Date(date),
+    location = edi_location,
+    channel_location,
+    survey_method,
+    number_redds = n_redds,
+    longitude,
+    latitude
+  ) |>
+  arrange(date, location)
+
+stopifnot(
+  !anyNA(drone_redd_observation$location),
+  !anyNA(drone_redd_observation$date),
+  nrow(drone_redd_observation) == nrow(drone_redd_clean)
+)
+
+# locations should exist in survey_site_area (published list: edi.1802.4)
+site_area_locations <- read_csv(file.path(published_dir, "survey_site_area.csv"), show_col_types = FALSE)$location
+unlisted_drone_sites <- setdiff(unique(drone_redd_observation$location), site_area_locations)
+if (length(unlisted_drone_sites) > 0) {
+  warning("drone location(s) not in survey_site_area.csv: ", paste(unlisted_drone_sites, collapse = ", "))
+}
+
+write_csv(drone_redd_observation, here::here("edi-redd", "data", "publish", "drone_redd_observation.csv"), na = "NA")
+
+# Drone flight route polygons: geometry keyed by `mission` only (see the flight
+# route section above).
+st_write(
+  drone_flight_routes,
+  here::here("edi-redd", "data", "publish", "drone_flight_routes.shp"),
+  delete_dsn = file.exists(here::here("edi-redd", "data", "publish", "drone_flight_routes.shp")),
+  quiet = TRUE
+)
+
+# Ground survey location polygons (one per site, from the 2021 survey location
+# maps geodatabase), named with the published EDI location name so they join to
+# every other table by `location`. Sites with no polygon: g95main,
+# lowervanceeast, greatwestern, topofhatchery, palm (and bigriffle).
+gdb_path <- here::here("edi-redd", "archive_of_edi_1802.4_and_earlier", "data-raw", "shapefiles",
+                       "b105_redd_survey_locations_maps_2021.gdb")
+
+ground_survey_locations <- st_layers(gdb_path)$name |>
+  map(function(layer_name) {
+    st_read(dsn = gdb_path, layer = layer_name, quiet = TRUE) |>
+      st_transform(4326) |>
+      st_zm(drop = TRUE, what = "ZM") |>
+      st_cast("MULTIPOLYGON") |>
+      transmute(location = str_replace_all(str_to_lower(layer_name), "[^a-z0-9]", ""))
+  }) |>
+  list_rbind() |>
+  st_as_sf()
+
+
+st_write(
+  ground_survey_locations,
+  here::here("edi-redd", "data", "publish", "ground_survey_locations.shp"),
+  delete_dsn = file.exists(here::here("edi-redd", "data", "publish", "ground_survey_locations.shp")),
+  quiet = TRUE
+)
+
+# Shapefiles are published as zip files (all of a shapefile's parts in one file)
+publish_dir <- here::here("edi-redd", "data", "publish")
+for (shp in c("drone_flight_routes", "ground_survey_locations")) {
+  parts <- list.files(publish_dir, pattern = paste0("^", shp, "\\.(shp|shx|dbf|prj)$"), full.names = TRUE)
+  stopifnot(length(parts) >= 4)
+  zip_path <- file.path(publish_dir, paste0(shp, ".zip"))
+  unlink(zip_path)
+  utils::zip(zip_path, files = parts, flags = "-j -q")
+}

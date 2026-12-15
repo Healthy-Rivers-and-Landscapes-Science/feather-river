@@ -2358,6 +2358,8 @@ Hatchery,hatchery,2024-11-04T00:00:00Z,-121.55595683,39.51594224,LFC,drone,1
 Hatchery,hatchery,2024-11-04T00:00:00Z,-121.55599074,39.515754,LFC,drone,1
 Hatchery,hatchery,2024-11-04T00:00:00Z,-121.5558343,39.51595994,LFC,drone,1
 Hatchery,hatchery,2024-11-12T00:00:00Z,NA,NA,LFC,drone,0
+Hatchery,hatchery,2025-09-03T00:00:00Z,NA,NA,LFC,drone,0
+Hatchery,hatchery,2025-09-04T00:00:00Z,NA,NA,LFC,drone,0
 Hatchery,hatchery,2025-09-09T00:00:00Z,-121.55436564,39.51594859,LFC,drone,1
 Hatchery,hatchery,2025-09-09T00:00:00Z,-121.55432097,39.51589,LFC,drone,1
 Hatchery,hatchery,2025-09-16T00:00:00Z,-121.55443943,39.51593968,LFC,drone,1
@@ -2535,6 +2537,7 @@ Hatchery,hatchery,2025-10-24T00:00:00Z,-121.55603637,39.51572799,LFC,drone,1
 Hatchery,hatchery,2025-10-29T00:00:00Z,-121.5562529,39.51566736,LFC,drone,1
 Hatchery,hatchery,2025-11-07T00:00:00Z,-121.55494635,39.51605349,LFC,drone,1
 Hatchery,hatchery,2025-11-07T00:00:00Z,-121.55520191,39.515869,LFC,drone,1
+Hatchery,hatchery,2025-11-12T00:00:00Z,NA,NA,LFC,drone,0
 Hatchery Pipe,hatcherypipe,2024-09-09T00:00:00Z,-121.55297406,39.51694763,LFC,drone,1
 Hatchery Pipe,hatcherypipe,2024-09-09T00:00:00Z,-121.55284644,39.51702185,LFC,drone,1
 Hatchery Pipe,hatcherypipe,2024-09-09T00:00:00Z,-121.55293403,39.51707418,LFC,drone,1
@@ -4968,9 +4971,6 @@ Top of Auditorium,topofauditorium,2025-10-29T00:00:00Z,-121.55613224,39.51626315
 Top of Auditorium,topofauditorium,2025-10-29T00:00:00Z,-121.55707662,39.516139,LFC,drone,1
 Top of Auditorium,topofauditorium,2025-11-07T00:00:00Z,NA,NA,LFC,drone,0
 Top of Auditorium,topofauditorium,2025-11-12T00:00:00Z,NA,NA,LFC,drone,0
-Top of Auditorium to Upper Cottonwood-hatchery,hatchery,2025-09-03T00:00:00Z,NA,NA,LFC,drone,0
-Top of Auditorium to Upper Cottonwood-hatchery,hatchery,2025-09-09T00:00:00Z,NA,NA,LFC,drone,0
-Top of Auditorium to Upper Cottonwood-hatchery,hatchery,2025-11-12T00:00:00Z,NA,NA,LFC,drone,0
 Trailer Park,trailerpark,2024-09-24T00:00:00Z,-121.57879786,39.49714333,LFC,drone,1
 Trailer Park,trailerpark,2024-09-24T00:00:00Z,-121.57880195,39.49712952,LFC,drone,1
 Trailer Park,trailerpark,2024-09-24T00:00:00Z,-121.5788511,39.49708972,LFC,drone,1
@@ -5970,11 +5970,6 @@ Upper Cottonwood,uppercottonwood,2025-10-29T00:00:00Z,-121.55397595,39.51664582,
 Upper Cottonwood,uppercottonwood,2025-10-29T00:00:00Z,-121.55387139,39.51669099,LFC,drone,1
 Upper Cottonwood,uppercottonwood,2025-11-07T00:00:00Z,NA,NA,LFC,drone,0
 Upper Cottonwood,uppercottonwood,2025-11-12T00:00:00Z,NA,NA,LFC,drone,0
-Upper Cottonwood to Table Mountain-hatchery,hatchery,2025-09-04T00:00:00Z,NA,NA,LFC,drone,0
-Upper Cottonwood to Table Mountain-hatchery,hatchery,2025-10-24T00:00:00Z,NA,NA,LFC,drone,0
-Upper Cottonwood to Table Mountain-hatchery,hatchery,2025-10-29T00:00:00Z,NA,NA,LFC,drone,0
-Upper Cottonwood to Table Mountain-hatchery,hatchery,2025-11-07T00:00:00Z,NA,NA,LFC,drone,0
-Upper Cottonwood to Table Mountain-hatchery,hatchery,2025-11-12T00:00:00Z,NA,NA,LFC,drone,0
 Upper Gateway,gateway,2024-09-25T00:00:00Z,NA,NA,LFC,drone,0
 Upper Gateway,gateway,2024-11-14T00:00:00Z,-121.6227462,39.45666539,LFC,drone,1
 Upper Gateway,gateway,2025-09-11T00:00:00Z,NA,NA,LFC,drone,0

@@ -1,16 +1,14 @@
 drone_location,edi_location,basis,note
-Below Big,lowerbig,proposed,18 of 23 points fall inside the 'LowerBig' polygon; EDI has 'lowerbig' but no 'belowbig'
-Below Big Riffle,lowerbig,low - confirm,"appears only in the 2025 flight schedule (2 rows with redds); assumed to be the same site as ""Below Big"" - confirm"
-Eye Main,eye,proposed,11 of 16 points fall inside the ground-survey 'Eye' polygon; EDI has 'eye' but no 'eyemain'
-G95 East Bottom,g95eastsidechannelbottom,proposed,points fall inside the G95EastSideChannelBottom polygon
-G95 East Top,g95eastsidechanneltop,proposed,points fall inside the G95EastSideChannelTop polygon
-G95 West,g95westsidechannel,proposed,points fall inside the G95WestSideChannel polygon
-G95 West Bottom,g95westsidechannel,low - confirm,"only a handful of points, all near the G95WestSideChannel polygon; EDI has no separate west bottom/top site"
-G95 West Top,g95westsidechannel,low - confirm,"only a handful of points, all near the G95WestSideChannel polygon; EDI has no separate west bottom/top site"
-Lower Gateway,gateway,proposed,EDI has a single 'gateway' site; most points fall inside the Gateway polygon
-Top of Auditorium to Upper Cottonwood-hatchery,hatchery,pending Hatchery decision,temporary mission-group rename in clean-data.R; zero-redd rows only
-Upper Cottonwood to Table Mountain-hatchery,hatchery,pending Hatchery decision,temporary mission-group rename in clean-data.R; zero-redd rows only
-Upper Gateway,gateway,proposed,EDI has a single 'gateway' site; the one point is ~7 m from the Gateway polygon
+Below Big,lowerbig,confirmed by Chris,"18 of 23 points fall inside the 'LowerBig' polygon; EDI has 'lowerbig' but no 'belowbig' | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+Below Big Riffle,lowerbig,confirmed by Chris,"appears only in the 2025 flight schedule (2 rows with redds); assumed to be the same site as ""Below Big"" - confirm | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+Eye Main,eye,confirmed by Chris,"11 of 16 points fall inside the ground-survey 'Eye' polygon; EDI has 'eye' but no 'eyemain' | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+G95 East Bottom,g95eastsidechannelbottom,confirmed by Chris,"points fall inside the G95EastSideChannelBottom polygon | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+G95 East Top,g95eastsidechanneltop,confirmed by Chris,"points fall inside the G95EastSideChannelTop polygon | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+G95 West,g95westsidechannel,confirmed by Chris,"points fall inside the G95WestSideChannel polygon | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+G95 West Bottom,g95westsidechannel,confirmed by Chris,"only a handful of points, all near the G95WestSideChannel polygon; EDI has no separate west bottom/top site | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+G95 West Top,g95westsidechannel,confirmed by Chris,"only a handful of points, all near the G95WestSideChannel polygon; EDI has no separate west bottom/top site | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+Lower Gateway,gateway,confirmed by Chris,"EDI has a single 'gateway' site; most points fall inside the Gateway polygon | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
+Upper Gateway,gateway,confirmed by Chris,"EDI has a single 'gateway' site; the one point is ~7 m from the Gateway polygon | confirmed by Chris Cook (review file, 2026-12-04): rename to the EDI name"
 Aleck,aleck,exact name match,
 Bedrock,bedrock,exact name match,
 Below Big Hole East,belowbigholeeast,exact name match,
@@ -24,7 +22,7 @@ Developing,developing,exact name match,
 Eye Side Channel,eyesidechannel,exact name match,
 G95 Main,g95main,exact name match,
 Goose,goose,exact name match,
-Hatchery,hatchery,exact name match,
+Hatchery,hatchery,exact name match,"decision (2026-12): keep the name ""Hatchery"" for both flight routes it is flown under (Top of Auditorium to Upper Cottonwood; Upper Cottonwood to Table Mountain) so the hatchery survey-area polygon does not need redrawing; the two route totals are summed for the site"
 Hatchery Pipe,hatcherypipe,exact name match,
 Keister,keister,exact name match,
 Lower Auditorium,lowerauditorium,exact name match,

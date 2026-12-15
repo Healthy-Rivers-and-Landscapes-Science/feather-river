@@ -133,9 +133,9 @@ ground_redd_clean <- read_csv(
 
 basis_cols <- c(
   "exact name match"          = "#c9ccd1",
+  "confirmed by Chris"        = "#2b8a3e",
   "proposed"                  = "#1f4e9c",
-  "low - confirm"             = "#e8590c",
-  "pending Hatchery decision" = "#7b3fa0"
+  "low - confirm"             = "#e8590c"
 )
 
 # One equal-width flow per source name (so every name stays readable and
@@ -176,7 +176,7 @@ drone_name_flows <- drone_xw |>
 p_drone_names <- plot_name_alluvial(
   drone_name_flows, "Drone redd location name (redds)",
   "Drone redd location names -> published EDI location names",
-  "Gray = exact name match; colored = proposed match to confirm with Chris."
+  "Gray = exact name match; green = confirmed by Chris; other colors = still to confirm with Chris."
 )
 
 p_drone_names
@@ -191,7 +191,7 @@ ground_name_flows <- ground_xw |>
 p_ground_names <- plot_name_alluvial(
   ground_name_flows, "Ground survey location name (redds)",
   "Ground survey location names -> published EDI location names",
-  "Gray = exact name match; colored = proposed match to confirm with Chris."
+  "Gray = exact name match; green = confirmed by Chris; other colors = still to confirm with Chris."
 )
 ggsave(file.path(diagnostics_dir, "ground_location_names_to_edi.png"), p_ground_names, width = 9, height = 9, dpi = 110)
 

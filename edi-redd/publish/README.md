@@ -43,14 +43,20 @@ needs review. Previous version's metadata is in `metadata/edi.1802.4/`.
 Temporal coverage and other fields in the project metadata workbook (title,
 maintenance) have no template file; they are arguments in `make-eml.R`.
 
-## Attribute files (one per table)
+## Tables and files published (all in `data/publish/`, written by `clean/clean-data.R`)
 
-- `attributes_redd_observation_w_zeros.csv` - existing table, plus 2024-2025 ground rows
-- `attributes_survey_site_dates.csv` - existing table (needs 2024-2025 ground survey weeks)
-- `attributes_survey_site_area.csv` - existing table (new sites, if any)
-- `attributes_drone_redd_observation.csv` - new; pending decision (separate drone table?)
-- `attributes_drone_flight_schedule.csv` - new; pending decision (publish the schedule?)
-- Flight route / ground survey polygons: spatial entities, no attributes file;
-  pending decision.
+| File | Attributes file | Notes |
+|------|-----------------|-------|
+| `redd_observation_w_zeros.csv` | `attributes_redd_observation_w_zeros.csv` | edi.1802.4 table + 2024-2025 ground redds |
+| `survey_site_dates.csv` | `attributes_survey_site_dates.csv` | edi.1802.4 table + 2024-2025 ground survey weeks (only sites with a redd that week) |
+| `survey_site_area.csv` | `attributes_survey_site_area.csv` | republished unchanged from edi.1802.4 (`make-eml.R` copies it into `data/publish/`); not updated, so `bigriffle` (in the drone data) has no row |
+| `drone_redd_observation.csv` | `attributes_drone_redd_observation.csv` | new; drone redd points + zero-redd rows |
+| `drone_flight_routes.zip` | - (shapefile, other entity) | new |
+| `ground_survey_locations.zip` | - (shapefile, other entity) | new |
 
-Delete the placeholders for tables that are not published.
+The flight route schedule is not published.
+
+`make-eml.R` builds the EML from these (it does not call `hrlpub::make_eml_edi()`
+because that function expects `publish/` and `data/clean/` at the project root,
+needs a `date` column in every table, and can't add shapefiles). It writes
+`publish/eml/edi.1802.5.xml`; evaluate it with `publish-data.R` in staging first.
