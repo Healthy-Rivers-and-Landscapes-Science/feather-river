@@ -111,10 +111,10 @@ clean_species <- function(x) {
     x_trim == "Chinook Salmon- Fall" ~ "Chinook Salmon - Fall",
     x_trim == "Chinook Salmon- Late Fall" ~ "Chinook Salmon - Late Fall",
     x_trim == "Chinook Salmon- Winter" ~ "Chinook Salmon - Winter",
-    x_trim == "Chinook Salmon- Unknown Race Tagged" ~ "Chinook Salmon - Unknown Race Tagged",
+    x_trim == "Chinook Salmon- Unknown Race Tagged" ~ "Chinook Salmon - Unknown Run Tagged",
     x_trim == "Chinook Salmon - Spring Tagged" ~ "Chinook Salmon - Spring Tagged",
     x_trim == "Chinook Salmon - Fall Tagged" ~ "Chinook Salmon - Fall Tagged",
-    x_trim == "Chinook Salmon" ~ "Chinook Salmon - Unknown Race",
+    x_trim == "Chinook Salmon" ~ "Chinook Salmon - Unknown Run",
     x_trim == "Unidentified salmonid" ~ "Unidentified Salmonid",
     x_trim == "UNID Sunfish" ~ "Unidentified Sunfish",
 
@@ -160,8 +160,8 @@ seine_1997 <- raw_1997 |>
     weather_code     = weather_code,
     depth_dist_1     = depth1dist,
     depth_dist_2     = depth2dist,
-    depth_1          = depth1, # TODO: include in documentation: full distance out
-    depth_2          = depth2, # TODO: include in documentation: closest to shore
+    depth_1          = depth1, #  include in documentation: full distance out
+    depth_2          = depth2, #  include in documentation: closest to shore
     # averaging these wouldn't be a good representation of the actual depth.
     substrate_1      = hu_csubstrate,
     cover_1          = hu_ccover,
@@ -171,12 +171,7 @@ seine_1997 <- raw_1997 |>
   ) |>
   mutate(
     source           = "1997-2001",
-    # This era records water_temp in Fahrenheit and uses 0 as a "not recorded"
-    # placeholder (it also uses NA - the coding is inconsistent). Converting a
-    # raw 0 would manufacture a reading of -17.8 C, which is what the 161 rows
-    # on 1999-06-11 were showing. na_if() must run BEFORE the conversion so the
-    # sentinel never becomes a number. Real values here span 44-80 F
-    # (6.7-26.7 C), so 0 is a sentinel rather than the low end of a continuum.
+    # if 0, convert to NA otherwise convert from F to C
     water_temp       = weathermetrics::fahrenheit.to.celsius(na_if(water_temp, 0), round = 1),
     species          = coalesce(organism_map[species_code], species_code),
     lifestage        = decode_lifestage(as.character(lifestage_code)),
@@ -202,7 +197,7 @@ seine_1997 <- raw_1997 |>
       sample_shape == 0 ~ "net",
       sample_shape == 1 ~ "box seine technique",
       sample_shape == 2 ~ "sweep seine technique"
-    )
+    ) # TODO - include sample shape in the final dataset
   ) |>
   select(source, date, sample_id, seine_id, id, location, latitude, longitude, channel,
          gear_type, gear_size, survey_condition, water_temp, weather, secchi, flow,
@@ -235,9 +230,9 @@ seine_2008 <- raw_2008 |>
     survey_condition = condition_code,
     weather_code     = weather_code,
     water_temp       = temperature,
-    length           = bs_start_length,
-    width            = bs_close_width,
-    distance_out     = bs_distance_out,
+    length           = bs_start_length, #  - mark as NA for this dataset
+    width            = bs_close_width, #  - mark as NA for this dataset
+    distance_out     = bs_distance_out, #  - mark as NA for this dataset
     depth_avg          = bs_depth_1_2, #per Kassie and Ryon, this should be the average depth
    # depth_2          = bs_depth_full,
     # MW: I am going to remove the full depth following the guidance from Kassie, Ryon for
@@ -268,6 +263,11 @@ seine_2008 <- raw_2008 |>
     sample_area      = NA_real_,
     comments         = NA_character_
   ) |>
+  mutate(
+    length           = NA, # marked as NA because of inconsistent and unverified methods
+    width            = NA, # marked as NA because of inconsistent and unverified methods
+    distance_out     = NA,  # marked as NA because of inconsistent and unverified methods
+  ) |>
   select(source, date, sample_id, seine_id, id, location, latitude, longitude, channel,
          gear_type, gear_size, survey_condition, water_temp, weather, secchi, flow,
          species, fork_length, lifestage, run, count,
@@ -293,10 +293,8 @@ catch_clean <- catch_tbl |>
   ) |>
   mutate(label = coalesce(common_name, species))
 
-# TODO: figure out fix three dates that are not parsing correctly
-# (sample_id 1198, 1502, 1645 are stored as "01/00/00" in the raw accdb -
-# day 00 / year 00 - so they parse to NA. Kassie is cross-checking these
-# sample ids; they may be catch records whose sample record was deleted.)
+# 1502 and 1645 sample id dates are fixed later on since the dates
+# parse incorrectly
 sample_clean <- sample_tbl |>
   clean_names() |>
   mutate(
@@ -325,12 +323,12 @@ seine_accdb <- catch_clean |>
     run              = NA_character_,
     seine_id         = NA_real_,
     secchi           = NA_real_,
-    sample_shape     = NA_character_,
+    sample_shape     = NA_character_, # TODO - double check this - do we have this value?
     sample_area      = NA_real_,
     location         = site_name,
     id               = NA_real_,
     weight           = weight_g,
-    # Per the data owner (Kassie Henley), for 2015-present the database's
+    # Per Casey, for 2015-present the database's
     # "distance out" measurement is the haul width. bs_close_width is mostly
     # empty in this era, so it is not used.
     width            = bs_distance_out,
@@ -344,14 +342,13 @@ seine_accdb <- catch_clean |>
   rename(
     water_temp   = temperature,
     length       = bs_start_length,
-    distance_out = bs_distance_out,
     depth_avg      = bs_depth_1_2 # this is the average
     #depth_2      = bs_depth_full # remove
   ) |>
   select(source, date, sample_id, seine_id, id, location, latitude, longitude, channel,
          gear_type, gear_size, survey_condition, water_temp, weather, secchi, flow,
          species, fork_length, lifestage, run, weight, count,
-         length, width, distance_out, depth_avg,
+         length, width, depth_avg,
          substrate_1, substrate_2, substrate_3, cover_1, cover_2, cover_3,
          stream_feature, sample_shape, sample_area, comments)
 
@@ -381,21 +378,21 @@ issue_log <- dplyr::bind_rows(
   )
 )
 
-seine_sample_shape <- all_seine_combined |>
-  select(date, sample_shape) |>
-  na.omit() |>
-  write_csv(here::here("edi-seine", "data", "clean", "diagnostics", "seine_sample_shape.csv"))
-
-issue_log <- dplyr::bind_rows(
-  issue_log,
-  hrlpub::log_issue(
-    issue = "sample shape not needed in final dataset",
-    rows_affected = nrow(seine_sample_shape),
-    action = "removed sample_shape column which includes: sweep seine technique, box seine technique, and net",
-    n_total = nrow(all_seine_combined),
-    details_path = "data/clean/diagnostics/seine_sample_shape.csv"
-  )
-)
+# seine_sample_shape <- all_seine_combined |>
+#   select(date, sample_shape) |>
+#   na.omit() |>
+#   write_csv(here::here("edi-seine", "data", "clean", "diagnostics", "seine_sample_shape.csv"))
+#
+# issue_log <- dplyr::bind_rows(
+#   issue_log,
+#   hrlpub::log_issue(
+#     issue = "sample shape not needed in final dataset",
+#     rows_affected = nrow(seine_sample_shape),
+#     action = "removed sample_shape column which includes: sweep seine technique, box seine technique, and net",
+#     n_total = nrow(all_seine_combined),
+#     details_path = "data/clean/diagnostics/seine_sample_shape.csv"
+#   )
+# )
 
 # link seine locations to river mile via the Subsite Table crosswalk --------
 
@@ -646,7 +643,7 @@ issue_log <- dplyr::bind_rows(
 #     entry determines the “dominant” and “secondary”
 # 7. removed sample shape
 
-# TODO: substrate description for metadata:
+# Substrate description for metadata:
 # Fine - small gravel (0-50mm) (0-2in.)
 # Small - medium gravel (50-150mm) (2-6in.)
 # Medium - large cobble (150-300mm) (6-12in.)
@@ -673,41 +670,22 @@ all_seine_combined |>
 # CREATE CLEAN DATA OBJECT
 
 all_seine_clean <- all_seine_combined |>
-  # Raw accdb date-entry errors, each keyed on sample_id so they can only ever
-  # touch the intended row. No cross-era collision risk at this point: accdb
-  # sample_ids run 352-1736, the 2008-2014 range is 50-351, and 1997-2001 has
-  # sample_id = NA until seine_id is filled in below.
-  #
-  # sample_id 1704 is entered as 06/16/05, which parses to 2005 - outside this
-  # dataset's 2015-2025 range. Typo for 06/16/25: sample_ids 1701-1705 are all
-  # 06/16/25, this record's time (12:25) falls between its neighbors 1703
-  # (11:58) and 1705 (13:30), and all three share the same flow (4400) and
-  # weather (CLR), i.e. the same survey day.
-  #
-  # sample_id 1502 and 1645 are entered as "01/00/00" (day 00 / year 00) and so
-  # parse to NA. Each is bracketed by same-day records sharing flow and weather,
-  # which recovers the survey date:
-  #   1502 -> 2023-07-18 (time 11:20 sits between 1501 @ 10:30 and 1503 @ 12:08;
-  #                       all three flow 5000, weather CLR)
-  #   1645 -> 2024-07-18 (time 12:20 follows 1644 @ 11:27; both flow 9000, CLR)
-  # There is a third "01/00/00" record in SAMPLE TBL (sample_id 1198), but it
-  # has 0 rows in Catch TBL. This pipeline is catch-driven (catch_clean is the
-  # left side of the join), so that sample never reaches this dataset and needs
-  # no fix here - the NA dates that remain after this are all rows with no
-  # sample_id at all.
-  # NOTE: per the note in qc/qc-data.R, Kassie is cross-checking the NA-date
-  # sample ids - so 1502 and 1645 should be confirmed against that review
-  # rather than treated as settled by the neighbor inference alone.
+  # Raw accdb date-entry errors, each keyed on sample_id so only the intended
+  # row is touched (accdb sample_ids are 352-1736, so they can't collide with
+  # the other eras).
+  #   1704: entered as 06/16/05 (outside the 2015-2025 range); typo for 06/16/25.
+  #         Neighbors 1701-1705 are all 06/16/25, and its time (12:25) falls
+  #         between 1703 and 1705, with the same flow and weather.
+  #   1502, 1645: entered as "01/00/00", so they parse to NA. Dates are updated
+  #     per kassie.
+  #   1198 is also "01/00/00" but has no catch records, so it never reaches this
+  #   dataset (the pipeline is catch-driven) and needs no fix.
   mutate(date = case_when(
     sample_id == 1704 & year(date) == 2005 ~ update(date, year = 2025),
     sample_id == 1502 & is.na(date)        ~ as.Date("2023-07-18"),
     sample_id == 1645 & is.na(date)        ~ as.Date("2024-07-18"),
     TRUE                                   ~ date
   )) |>
-  # `year` was derived back in all_seine_combined, i.e. BEFORE the corrections
-  # above, so it has to be recomputed here or it stays stale: sample_id 1704
-  # would keep year 2005 against a 2025 date, and 1502/1645 would keep year NA
-  # against a valid date.
   mutate(year = year(date)) |>
   # A fork_length of 0 isn't a measurement - it's a plus count, i.e. a subset
   # of the catch was measured and the remainder was only counted. Set those to
@@ -766,10 +744,10 @@ all_seine_clean <- all_seine_combined |>
   ) |>
   # Methods define "seine area" as length, width, and average depth of the
   # haul, i.e. sample_area = length * width * depth. 1997-2001 already
-  # supplies sample_area directly from the raw data; 2008+ data doesn't
+  # supplies sample_area directly from the raw data; 2015+ data doesn't
   # include a pre-computed area, so derive it here from length/width/depth.
-  # TODO: double check this
-  mutate(sample_area = coalesce(sample_area, length * width * depth_avg)) |>
+  # 2008 - 2014 sample area is not calculated because methods could not be resolved
+  mutate(sample_area = coalesce(sample_area, length * width * depth_avg)) |> # this is just getting calculated for 2015 +
   # COLLAPSE SUBSTRATE VAR
   mutate(
     substrate_1_code = map_substrate_code(substrate_1),
@@ -818,7 +796,7 @@ all_seine_clean <- all_seine_combined |>
   mutate(
     species_final = tolower(case_when(
       str_detect(species_clean, "^Chinook Salmon") ~ "Chinook Salmon",
-      str_detect(species_clean, "^Rainbow Trout|^Steelhead Trout") ~ "O. Mykiss", # FLAG - there are clipped steelhead.
+      str_detect(species_clean, "^Rainbow Trout|^Steelhead Trout") ~ "O. Mykiss",
       species_clean == "Smallmouth Bass" ~ "Small Mouth Bass",
       species_clean == "Largemouth Bass" ~ "Large Mouth Bass",
       species_clean == "Sacramento Pikeminnow or Hardhead" ~ "Sacramento Pikeminnow or hardhead",
@@ -826,7 +804,10 @@ all_seine_clean <- all_seine_combined |>
     ))
   ) |>
   mutate(species = species_final) |>
-  select(-seine_id, -flow, -weather, -comments, -sample_shape,
+  # 1997-2001 rows are individual fish with no count recorded; a listed species
+  # means one fish. (Rows with no species, i.e. no fish caught, keep NA.)
+  mutate(count = if_else(is.na(count) & !is.na(species), 1, count)) |>
+  select(-seine_id, -flow, -weather, -comments,
          -substrate_1, -substrate_2, -substrate_3,
          -substrate_1_code, -substrate_2_code, -substrate_3_code,
          -cover_1, -cover_2, -cover_3, -id, -source,
@@ -834,9 +815,14 @@ all_seine_clean <- all_seine_combined |>
          -depth_dist_1, -depth_dist_2,
          -river_mile_site, -river_mile_site_id, -id_note,
          -latitude, -longitude, -year,
-         -gear_type, -secchi) |>
+         -gear_type, -secchi, -distance_out) |>
   # there are 37 rows with NA date and sample_id. These are being removed.
-  filter(!is.na(date))
+  filter(!is.na(date)) |>
+  select(date, sample_id, location, river_mile, channel,
+        gear_size, survey_condition, n_hauls, length, width,
+        depth_avg, depth_1, depth_2, sample_area,
+        water_temp, stream_feature, substrate, cover,
+        species, run, adipose_clipped, lifestage, count, fork_length, weight)
 
 write_csv(all_seine_clean, here::here("edi-seine", "data", "clean", "all_seine_clean.csv"))
 

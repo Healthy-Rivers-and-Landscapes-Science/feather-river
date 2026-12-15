@@ -25,7 +25,7 @@ Three source periods are harmonized into one table:
 | Period | Source file | Notes |
 |---|---|---|
 | 1997-2001 | `JPE_SR_all_seine_individuals1997-2001.xlsx` | One row per individual fish; temperatures in degrees F |
-| 2008-2014 | `all_fields_seine_2008-2014.xlsx` | Records carry a `count`; UTM coordinates in source |
+| 2008-2014 | `all_fields_seine_2008-2014.xlsx` | Records carry a `count`; UTM coordinates in source; haul `length`, `width` and `distance_out` are not published (inconsistent, unverified methods) |
 | 2015-2025 | `FR Seining_2015_ 2025.accdb` | Access database; the database's "distance out" is treated as haul width |
 
 Supporting files: `Site.xlsx` (river-mile sites), `Subsite Table.xlsx` (maps granular location names to river-mile sites), `River Miles.kmz` (river-mile markers, used for the crosswalk map) and `background/` (field datasheets and location lookup).
@@ -65,6 +65,7 @@ edi-seine/
    - removes non-seine gear (`NETS`, `EF_SE`, `EF-SE`), the placeholder species `b` and rows with no date
    - converts 1997-2001 temperatures from F to C, treating 0 as not recorded
    - sets zero fork lengths (plus counts) to missing
+   - sets `count` to 1 for 1997-2001 individual-fish records, and 2008-2014 `length`, `width` and `distance_out` to missing
    - applies documented single-record corrections to dates, water temperature and depth (each keyed on `sample_id` and explained in the script)
    - parses `n_hauls` from free-text comments
    - collapses substrate and cover to single comma-separated fields
@@ -123,8 +124,13 @@ Inspect the generated EML and run `EMLassemblyline::issues()` if `make_eml()` re
 
 ## Open items before publication
 
-- Confirm metadata with the data owners: `sample_area` definition, `distance_out`/`width` for 2008-2014, and remaining REVIEW notes in the attributes file.
-- Reserve an EDI package number, set the update frequency in `make-eml.R`, and finish `publish-data.R`.
+- **`sample_area`:** for 2015-2025 it is length x width x average depth, which is a volume, but the attribute unit is `squareMeter`. Decide whether to drop depth from the formula or change the unit.
+- **Confirm with the data owners (Kassie Henley, Ryon Kurth):**
+  - the inferred dates for samples 1502 and 1645 (`clean-data.R`)
+  - the meaning of `n/p` in `survey_condition` (126 records) and `lifestage` (145 records)
+  - whether the 70 samples in the 2015-2025 `SAMPLE TBL` that have no catch rows are zero-catch hauls; they are currently absent from the dataset because the pipeline starts from the catch table
+- **Regenerate and check the EML:** re-run `make-eml.R` (it also rebuilds `personnel.txt` from `personnel.csv`), inspect the XML and run `EMLassemblyline::issues()`.
+- **Publish:** reserve an EDI package number to replace `edi.000.1`, set the update frequency in `make-eml.R`, and finish `publish-data.R`.
 
 ## Related resources
 

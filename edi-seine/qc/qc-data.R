@@ -26,7 +26,7 @@ qc_data <- all_seine_clean |>
 continuous_vars <- c(
   "water_temp", "fork_length", "weight",
   "depth_1", "depth_2", "depth_avg",
-  "length", "width", "distance_out", "sample_area",
+  "length", "width", "sample_area",
   "count", "river_mile"
 )
 
