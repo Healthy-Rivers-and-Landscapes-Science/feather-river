@@ -1,0 +1,6 @@
+attributeName	attributeDefinition	class	unit	dateTimeFormatString	missingValueCode	missingValueCodeExplanation
+year	Year of redd survey	numeric	dimensionless			
+location	Name of survey location site. Matches "location" in the other tables in this package.	character				
+surveyed	Whether the site was surveyed during the survey interval (TRUE/FALSE). For 2024-2025, only ground survey weeks in which a redd was found at the site are listed (surveyed = TRUE); sites surveyed with no redds found are not listed. Blank if not recorded.	character				
+start_date	Beginning date of the survey interval (survey week). The same for every site surveyed that week. Blank if the site was not surveyed that year, or the survey dates were not recorded.	Date		YYYY-MM-DD		
+end_date	End date of the survey interval (survey week). The same for every site surveyed that week. Blank if the site was not surveyed that year, or the survey dates were not recorded.	Date		YYYY-MM-DD		
