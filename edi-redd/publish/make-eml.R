@@ -33,10 +33,9 @@ tables <- tribble(
   "drone_redd_observation.csv",   "Drone redd observations",      "Chinook salmon redds marked on drone (UAV) orthomosaic imagery, 2024-2025, by location and date, including flight dates on which no redds were found."
 )
 
-### Shapefiles (published as zip files) ----
+### Shapefile (published as a zip file) ----
 other_entities <- tribble(
   ~file,                          ~name,                          ~description,
-  "drone_flight_routes.zip",      "Drone flight routes",          "Shapefile of the UAV flight route polygons used for the drone redd surveys (WGS 84). Field: mission, the flight route name.",
   "ground_survey_locations.zip",  "Ground survey locations",      "Shapefile of the ground redd survey location polygons (WGS 84). Field: location, the location name used in all of the tables."
 )
 

@@ -334,7 +334,9 @@ stopifnot(nrow(anti_join(
   by = join_by(year, location, between(date, start_date, end_date))
 )) == 0)
 
-write_csv(survey_site_dates, here::here("edi-redd", "data", "publish", "survey_site_dates.csv"), na = "NA")
+# missing values are written as blank cells, not "NA": EDI's data load check fails
+# on the text "NA" in a date (YYYY-MM-DD) column
+write_csv(survey_site_dates, here::here("edi-redd", "data", "publish", "survey_site_dates.csv"), na = "")
 
 ### Compile clean flight route schedule ----
 
@@ -586,7 +588,7 @@ drone_redd_clean <- bind_rows(drone_redd_clean, zero_redd_rows) |>
 
 write_csv(drone_redd_clean, here::here("edi-redd", "data", "clean", "drone_redd_clean.csv"))
 
-### Save the publish-ready drone survey table and the drone / ground shapefiles ----
+### Save the publish-ready drone survey table and the ground survey shapefile ----
 
 # Drone redds in the shape described by attributes_drone_redd_observation.csv:
 # one row per redd point, plus the flight-schedule zero-redd rows (no
@@ -618,15 +620,6 @@ if (length(unlisted_drone_sites) > 0) {
 
 write_csv(drone_redd_observation, here::here("edi-redd", "data", "publish", "drone_redd_observation.csv"), na = "NA")
 
-# Drone flight route polygons: geometry keyed by `mission` only (see the flight
-# route section above).
-st_write(
-  drone_flight_routes,
-  here::here("edi-redd", "data", "publish", "drone_flight_routes.shp"),
-  delete_dsn = file.exists(here::here("edi-redd", "data", "publish", "drone_flight_routes.shp")),
-  quiet = TRUE
-)
-
 # Ground survey location polygons (one per site, from the 2021 survey location
 # maps geodatabase), named with the published EDI location name so they join to
 # every other table by `location`. Sites with no polygon: g95main,
@@ -655,7 +648,7 @@ st_write(
 
 # Shapefiles are published as zip files (all of a shapefile's parts in one file)
 publish_dir <- here::here("edi-redd", "data", "publish")
-for (shp in c("drone_flight_routes", "ground_survey_locations")) {
+for (shp in "ground_survey_locations") {
   parts <- list.files(publish_dir, pattern = paste0("^", shp, "\\.(shp|shx|dbf|prj)$"), full.names = TRUE)
   stopifnot(length(parts) >= 4)
   zip_path <- file.path(publish_dir, paste0(shp, ".zip"))

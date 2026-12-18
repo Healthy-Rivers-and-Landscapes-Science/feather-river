@@ -51,7 +51,6 @@ maintenance) have no template file; they are arguments in `make-eml.R`.
 | `survey_site_dates.csv` | `attributes_survey_site_dates.csv` | edi.1802.4 table + 2024-2025 ground survey weeks (only sites with a redd that week) |
 | `survey_site_area.csv` | `attributes_survey_site_area.csv` | republished unchanged from edi.1802.4 (`make-eml.R` copies it into `data/publish/`); not updated, so `bigriffle` (in the drone data) has no row |
 | `drone_redd_observation.csv` | `attributes_drone_redd_observation.csv` | new; drone redd points + zero-redd rows |
-| `drone_flight_routes.zip` | - (shapefile, other entity) | new |
 | `ground_survey_locations.zip` | - (shapefile, other entity) | new |
 
 The flight route schedule is not published.

@@ -1,0 +1,1148 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<eml:eml xmlns:eml="https://eml.ecoinformatics.org/eml-2.2.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:stmml="http://www.xml-cml.org/schema/stmml-1.2" packageId="edi.1802.5" xsi:schemaLocation="https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd https://eml.ecoinformatics.org/eml-2.2.0/eml.xsd" system="edi">
+  <access authSystem="https://pasta.edirepository.org/authentication" order="allowFirst" scope="document">
+    <allow>
+      <principal>uid=srjpe,o=EDI,dc=edirepository,dc=org</principal>
+      <permission>all</permission>
+    </allow>
+    <allow>
+      <principal>public</principal>
+      <permission>read</permission>
+    </allow>
+  </access>
+  <dataset>
+    <title>Redd survey data of Chinook salmon in the Feather River</title>
+    <creator>
+      <individualName>
+        <givenName>Chris</givenName>
+        <surName>Cook</surName>
+      </individualName>
+      <organizationName>California Department of Water Resources</organizationName>
+      <electronicMailAddress>chris.cook@water.ca.gov</electronicMailAddress>
+    </creator>
+    <pubDate>2026-12-18</pubDate>
+    <abstract>
+      <para>Since 2014, the California Department of Water Resources (DWR) has conducted annual Chinook salmon redd surveys on the
+lower Feather River. The objective of this data collection effort is to quantify and understand potential shifts in
+redd distribution and potential habitat differences between historic and restored sites. The redd surveys are conducted
+in the uppermost 16 miles of the lower Feather River, though they have been concentrated in the uppermost two miles in,
+and adjacent to, the Gravel Supplementation Areas (GSAs). Redd surveys are conducted less frequently in the 14 miles
+downstream of the GSAs. Surveys typically begin in mid-September at the onset of spawning and generally conclude at
+the end of November. Through 2023, redds were located and measured by ground-based visual surveys. Beginning in 2024,
+DWR began surveying redds primarily by unmanned aerial vehicle (UAV, or drone) flights along fixed flight routes,
+with orthomosaic imagery from each flight used to mark and count redds; ground surveys continued at a subset of sites
+as a supplement to the drone surveys, and some sites were surveyed using both methods. This dataset includes redd counts
+and locations, redd physical measurements (depth, velocity, substrate, and size, where collected), survey site dates and
+areas, and records of surveyed locations with zero redds. The 2024 and 2025 drone survey data and the ground survey
+location polygons are new in this version, and 2024 and 2025 ground survey data and survey weeks have been appended. This dataset represents an extensive time series that could be used to identify habitat
+conditions where Chinook salmon spawn and how these conditions have changed over time, especially in areas where
+restoration has occurred. These data were published to support the Healthy Rivers and Landscapes Program.
+</para>
+    </abstract>
+    <keywordSet>
+      <keyword>chinook salmon</keyword>
+      <keyword>Oncorhynchus tshawytscha</keyword>
+      <keyword>spawn</keyword>
+      <keyword>redd</keyword>
+      <keyword>habitat</keyword>
+      <keyword>California</keyword>
+      <keyword>Central Valley</keyword>
+      <keyword>Feather River</keyword>
+      <keyword>unmanned aerial vehicle</keyword>
+      <keyword>drone</keyword>
+      <keyword>aerial survey</keyword>
+      <keyword>Healthy Rivers and Landscapes</keyword>
+    </keywordSet>
+    <intellectualRights>
+      <para>This information is released under the Creative Commons license - Attribution - CC BY (https://creativecommons.org/licenses/by/4.0/). The consumer of these data ("Data User" herein) is required to cite it appropriately in any publication that results from its use. The Data User should realize that these data may be actively used by others for ongoing research and that coordination may be necessary to prevent duplicate publication. The Data User is urged to contact the authors of these data if any questions about methodology or results occur. Where appropriate, the Data User is encouraged to consider collaboration or co-authorship with the authors. The Data User should realize that misinterpretation of data may occur if used out of context of the original study. While substantial efforts are made to ensure the accuracy of data and associated documentation, complete accuracy of data sets cannot be guaranteed. All data are made available "as is." The Data User should be aware, however, that data are updated periodically and it is the responsibility of the Data User to check for new versions of the data. The data authors and the repository where these data were obtained shall not be liable for damages resulting from any use or misinterpretation of the data. Thank you.
+</para>
+    </intellectualRights>
+    <coverage>
+      <geographicCoverage>
+        <geographicDescription>Lower Feather River, California, from the Table Mountain Bridge in Oroville downstream to the East Gridley Road Bridge near Gridley</geographicDescription>
+        <boundingCoordinates>
+          <westBoundingCoordinate>-121.64133</westBoundingCoordinate>
+          <eastBoundingCoordinate>-121.55047</eastBoundingCoordinate>
+          <northBoundingCoordinate>39.518005</northBoundingCoordinate>
+          <southBoundingCoordinate>39.372913</southBoundingCoordinate>
+        </boundingCoordinates>
+      </geographicCoverage>
+      <temporalCoverage>
+        <rangeOfDates>
+          <beginDate>
+            <calendarDate>2014-09-09</calendarDate>
+          </beginDate>
+          <endDate>
+            <calendarDate>2025-11-18</calendarDate>
+          </endDate>
+        </rangeOfDates>
+      </temporalCoverage>
+      <taxonomicCoverage>
+        <taxonomicClassification>
+          <taxonRankValue>Oncorhynchus tshawytscha</taxonRankValue>
+        </taxonomicClassification>
+      </taxonomicCoverage>
+    </coverage>
+    <maintenance>
+      <description>Ongoing. Updated annually after each spawning season.</description>
+    </maintenance>
+    <contact>
+      <individualName>
+        <givenName>Chris</givenName>
+        <surName>Cook</surName>
+      </individualName>
+      <organizationName>California Department of Water Resources</organizationName>
+      <electronicMailAddress>chris.cook@water.ca.gov</electronicMailAddress>
+    </contact>
+    <methods>
+      <methodStep>
+        <description>
+          <para>Chinook Salmon Redd Survey Methods</para>
+          <para>
+      Chinook salmon redd surveys begin in mid-September at the onset of
+      spawning and generally conclude at the end of November. The redd
+      surveys are conducted in the uppermost 16 miles of the lower
+      Feather River. Surveys extend from the Table Mountain Bridge in
+      downtown Oroville, CA, downstream to the East Gridley Road Bridge
+      near Gridley, CA. Since 2014, the Chinook salmon redd survey
+      effort has been concentrated in the uppermost 2 miles of the lower
+      Feather River in, and adjacent to the Gravel Supplementation Areas
+      (GSAs). Redd surveys are also conducted, but less frequently, in
+      the 14 miles downstream of the GSAs. The redd data from these
+      locations can be used to quantify and understand potential shifts
+      in redd distribution and to quantify potential physical habitat
+      differences (size, substrate, etc.) between historic and restored
+      sites.
+    </para>
+          <para>
+      One of the goals for the redd survey every year is to inspect the
+      entirety of the GSAs and adjacent sites multiple times each survey
+      week for newly developed redds. Surveys in and adjacent to the
+      GSAs are suspended when it is no longer possible to distinguish
+      new redds due to superimposition. For this reason, the duration of
+      the survey period in the GSAs can change between years.
+    </para>
+          <para>
+      Redd mapping in locations outside of the GSAs is primarily used to
+      provide annual spatial and temporal spawning information and to
+      inform future gravel enhancement projects. These sites are less
+      heavily utilized for spawning than the GSAs. As such these sites
+      can be mapped less frequently than those in and adjacent to the
+      GSAs. Survey sites downstream of the GSAs are mapped weekly or
+      every other week depending on the amount of time needed to perform
+      multiple surveys per week in the GSAs. Redd surveys conducted in
+      the HFC are also used to provide spatial and temporal spawning
+      information but can be used to investigate the potential for redd
+      dewatering when flows reductions occur in the HFC.
+    </para>
+          <para>
+      Visual redd surveys are performed by a crew of two staff members
+      wearing polarized sunglasses. The crew members thoroughly search
+      each survey location looking for newly developed redds. A boat is
+      used to locate and position surveyors over redds in deeper
+      sections (&gt;3 ft) of the river where wading is not possible.
+      Only completed redds, identified by a pit and tail spill, are
+      marked and counted. Test redds, those without a completed pit and
+      tail spill, are not marked.
+    </para>
+          <para>
+      Redds are recorded geospatially with a Trimble GeoXH 6000 handheld
+      GPS utilizing virtual reference station real time position
+      correction with accuracy of 10 cm or a Juniper Systems Geode GNS3M
+      Multi-Frequency Antennae. A single point is recorded by placing
+      the GPS antennae over the center of the redd to record its
+      location (Redd Point).
+    </para>
+          <para>
+      Depth, velocity, and substrate data is recorded on every fifth or
+      tenth redd based on time constraints during each survey week.
+      Substrate composition is recorded by visually estimating the
+      percentage of five substrate size categories: Fines (&lt; 1cm),
+      Gravel (1-5 cm), Cobble (6-15 cm), Large Cobble (16-30 cm), and
+      Boulder (&gt; 30 cm). Physical data (depth, velocity, and
+      substrate) is not recorded for redds where a boat is necessary to
+      collect position data. Depth measurements are recorded with a
+      standard top-setting wading rod at the head and in the pot of the
+      redd. Velocity readings are measured at 60% depth at the head of
+      the redd with an Ott MF Pro flowmeter.
+    </para>
+          <para>
+      At locations where depth and velocity data are collected, the
+      width and length are also measured at the widest and longest part
+      of the redd to the nearest 0.1 meter. When individual redds are
+      difficult to distinguish from one another (overlapping), no area
+      measurements are collected.
+    </para>
+          <para>
+      After field data collection, information is downloaded and
+      processed using Trimble GPS Pathfinder Office 3.10 or Juniper
+      System’s Uinta software.
+    </para>
+          <para>
+      Microsoft Excel is used for statistical analysis and graphical
+      representation of the data. ArcGIS Pro is used for spatial
+      analysis. Sample means ± 1 standard error are reported for
+      measured parameters.
+    </para>
+          <para>Survey methods beginning in 2024</para>
+          <para>
+      Beginning in 2024, drone (unmanned aerial vehicle, UAV) surveys
+      are the primary method for locating and counting redds, and ground
+      surveys are supplemental. Some sites were surveyed using both
+      methods. Ground surveys in 2024 and 2025 followed the ground
+      survey methods described above and are appended to the existing
+      ground survey data. The drone survey methods are described below.
+    </para>
+          <para>Aerial (UAV) survey methods</para>
+          <para>
+      In 2024, the California Department of Water Resources (DWR)
+      Feather River Section Office began using DJI Phantom 4 RTK and
+      Matrice 4E RTK UAVs to fly flight route missions above Chinook
+      salmon spawning locations in the lower Feather River to obtain
+      images of Chinook salmon redds. Flight routes are created by
+      drawing polygons around spawning locations using DJI’s GS RTK app
+      on the UAV’s handheld flight controller. Flight route parameters
+      such as speed, altitude, course angle, and photo overlap are
+      entered into the app once the polygon is completed. After launch,
+      the UAV automatically ascends to the assigned altitude and takes
+      one photo every second while flying the route. The UAV takes from
+      20 to over 600 photos, depending on the size of the flight route.
+    </para>
+          <para>
+      A total of 15 flight routes were created for the LFC and 18 for
+      the HFC. Flight routes vary in size and shape. Each route is
+      designed to cover one or multiple spawning locations, and the
+      exact same routes are repeated weekly or every other week
+      depending on the spawning location(s). The dates of the drone
+      records, including the zero-redd records described below, show how
+      often each area was flown and can be used as a measure of survey
+      effort.
+    </para>
+          <para>
+      The UAVs use D-RTK 2 (Phantom 4) or D-RTK 3 (Matrice 4E) base
+      stations that establish a real-time kinematic (RTK) connection to
+      improve the positioning accuracy of the drone while it flies a
+      flight route. The base station acts as a reference point,
+      transmitting correction data to the drone’s onboard receiver,
+      which uses these data to significantly improve the accuracy of its
+      location. The base station continuously receives signals from
+      satellites in the Global Navigation Satellite System (GNSS) and
+      collects data on atmospheric conditions, satellite positions, and
+      other factors affecting positioning accuracy.
+    </para>
+          <para>
+      All flight routes are flown at an altitude of 120 to 150 feet
+      above ground level (AGL). This altitude provides a ground sampling
+      distance (GSD) of 1.0 to 2.0 cm/pixel for the finished
+      orthomosaics. Ground sampling distance is the distance between the
+      centers of two adjacent pixels on the ground surface depicted in
+      the orthomosaic; a lower GSD indicates that each pixel represents
+      a smaller area, giving higher resolution and more detail.
+    </para>
+          <para>
+      Photos taken by the drone are saved to the drone’s onboard SD
+      card. After the flights, the SD card is removed and the photos
+      from all completed flight routes are downloaded to a computer at
+      the Feather River Section office. Pix4D Mapper photogrammetry
+      software is used to combine all of the photos for each flight
+      route into a single georectified orthomosaic image of the area
+      flown.
+    </para>
+          <para>
+      Each orthomosaic is saved with a date code of when the flight
+      route was completed. The orthomosaics are then loaded into ArcGIS
+      Pro to create a basemap for each flight route. A point feature
+      layer is created with the same date code as the orthomosaic, and a
+      single, colored point is placed on each redd. Each week the newest
+      orthomosaic is layered over the previous imagery and a different
+      colored point is added on each new redd, creating a comprehensive
+      map of redds for each flight route. Routes with multiple spawning
+      locations on the orthomosaic require a separate point feature
+      layer for each spawning location. The location name and flight
+      date are added to the layer, and redd points are marked using the
+      same process. The longitude (X) and latitude (Y) of each point
+      feature are calculated in ArcGIS Pro and added to the attribute
+      table for each flight route and spawning location.
+    </para>
+          <para>Spatial data</para>
+          <para>
+      A shapefile of the ground survey location polygons accompanies the
+      tables. It outlines each ground survey location, and the
+      “location” field is the published location name used in all of the
+      tables. The polygons are in the WGS 84 geographic coordinate
+      system, and some survey locations have no polygon. The ground
+      survey location polygons are used as spawning location
+      “boundaries” when producing the ArcGIS Pro maps for the aerial
+      redd survey.
+    </para>
+          <para>Data compilation and quality control (2024 onward)</para>
+          <para>
+      For the aerial survey, the X and Y coordinates in each attribute
+      table are exported from ArcGIS Pro to an individual Excel
+      worksheet for each flight route, then divided into spreadsheets
+      for each flight route and spawning location with the appropriate
+      date code. A column is added to each spreadsheet containing the
+      flight route or spawning location name. The spreadsheets for each
+      flight route and spawning location are combined, and these are
+      merged into a single spreadsheet containing all of the XY data for
+      the survey year. Redd totals are checked against the original
+      attribute tables in the ArcGIS Pro maps. Ground surveys in 2024
+      and 2025 were supplemental and were not used to validate the
+      aerial counts.
+    </para>
+          <para>&lt;emphasis role="strong"&gt;Zero-redd records&lt;/emphasis&gt;</para>
+          <para>
+      A zero-redd record shows that a location was surveyed and no redds
+      were found. For the drone survey, these records come from DWR's
+      flight route schedule (not published with this dataset), which
+      lists the locations flown and the date of each flight.
+    </para>
+          <para>
+      2025: the schedule gives the number of redds counted at each
+      location on each flight date. Every location and date with a count
+      of zero was added as a zero-redd record.
+    </para>
+          <para>
+      2024: the schedule gives flight dates only, so counts were
+      inferred from the redd points. A scheduled flight with no redd
+      points at that location on that date was recorded as zero redds.
+      This matched the counts in the 2025 schedule.
+    </para>
+          <para>
+      Zero-redd records have no coordinates and are marked as drone
+      surveys. A location and date with redd points is never also given
+      a zero-redd record.
+    </para>
+          <para>
+      Hatchery is flown under two flight routes that each cover a
+      different stretch of the site. It keeps the name Hatchery, and its
+      count for a date is the sum of the two routes. It is recorded as
+      zero only when both routes found no redds.
+    </para>
+          <para>&lt;emphasis role="strong"&gt;Location names&lt;/emphasis&gt;</para>
+          <para>
+      Location names in the 2024-2025 aerial and ground data were
+      matched to the location names used in earlier versions of this
+      data package (a crosswalk of survey names to published names).
+      Dates, coordinates, substrate percentages, and other fields were
+      checked for missing or out-of-range values.
+    </para>
+        </description>
+      </methodStep>
+    </methods>
+    <project>
+      <title>Redd survey data of Chinook salmon in the Feather River</title>
+      <personnel>
+        <individualName>
+          <givenName>Casey</givenName>
+          <surName>Campos</surName>
+        </individualName>
+        <organizationName>California Department of Water Resources</organizationName>
+        <electronicMailAddress>casey.campos@water.ca.gov</electronicMailAddress>
+        <role>Principal Investigator</role>
+      </personnel>
+      <funding>California Department of Water Resources</funding>
+    </project>
+    <dataTable>
+      <entityName>Redd observations</entityName>
+      <entityDescription>Chinook salmon redd observations from ground surveys, 2014-2025, including surveyed locations with zero redds (2014-2023). Includes redd location, number of salmon on the redd, and redd depth, velocity, substrate, and size measurements where collected.</entityDescription>
+      <physical>
+        <objectName>redd_observation_w_zeros.csv</objectName>
+        <size unit="bytes">4004053</size>
+        <authentication method="MD5">4ecceba1d219e0bbef0dbbb1fdebdf0e</authentication>
+        <dataFormat>
+          <textFormat>
+            <numHeaderLines>1</numHeaderLines>
+            <recordDelimiter>\n</recordDelimiter>
+            <attributeOrientation>column</attributeOrientation>
+            <simpleDelimited>
+              <fieldDelimiter>,</fieldDelimiter>
+            </simpleDelimited>
+          </textFormat>
+        </dataFormat>
+      </physical>
+      <attributeList>
+        <attribute>
+          <attributeName>date</attributeName>
+          <attributeDefinition>Date of redd survey</attributeDefinition>
+          <storageType>date</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>YYYY-MM-DD</formatString>
+              <dateTimeDomain/>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>location</attributeName>
+          <attributeDefinition>Name of survey location site. Matches location in the other tables in this package.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Name of survey location site. Matches location in the other tables in this package.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>number_redds</attributeName>
+          <attributeDefinition>Number of redds observed. Only includes full redds with a pot and a tail. Zero indicates the location was surveyed and no redds were found. Each 2024-2025 ground survey record is a single redd.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>number</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>whole</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">3</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>number_salmon</attributeName>
+          <attributeDefinition>Number of salmon observed on the redd</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>number</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>whole</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">15</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>depth_m</attributeName>
+          <attributeDefinition>Water depth in meters at the head of the redd. Measurements are not taken on every redd due to resource constraints.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">7.6</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>pot_depth_m</attributeName>
+          <attributeDefinition>Water depth in meters in the pot of the redd.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">1.7</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>velocity_m_s</attributeName>
+          <attributeDefinition>Water velocity in meters per second at 60% depth at the head of the redd. Measurements are not taken on every redd due to resource constraints.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>metersPerSecond</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.004</minimum>
+                  <maximum exclusive="false">2.74</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>percent_fines</attributeName>
+          <attributeDefinition>Substrate composition of the redd as percent fine substrate (silt or sand), defined as less than 1 cm. Evaluated visually.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>percent</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">90</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>percent_small</attributeName>
+          <attributeDefinition>Substrate composition of the redd as percent small substrate (gravel), defined as 1-5 cm. Evaluated visually.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>percent</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">90</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>percent_med</attributeName>
+          <attributeDefinition>Substrate composition of the redd as percent medium substrate (cobble), defined as 6-15 cm. Evaluated visually.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>percent</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">100</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>percent_large</attributeName>
+          <attributeDefinition>Substrate composition of the redd as percent large substrate (large cobble), defined as 16-30 cm. Evaluated visually.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>percent</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>whole</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">90</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>percent_boulder</attributeName>
+          <attributeDefinition>Substrate composition of the redd as percent boulder substrate, defined as greater than 30 cm. Evaluated visually.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>percent</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>whole</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">70</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>redd_width_m</attributeName>
+          <attributeDefinition>Width of the redd in meters, measured at the widest part of the redd.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">20</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>redd_length_m</attributeName>
+          <attributeDefinition>Length of the redd in meters, measured at the longest part of the redd.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>meter</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">9.7</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>longitude</attributeName>
+          <attributeDefinition>Longitude of the redd in decimal degrees (WGS84). Measured at the center of the redd.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>degree</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">-121.641327943484</minimum>
+                  <maximum exclusive="false">-121.550466011796</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded, or record is a zero-redd survey record with no redd location</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>latitude</attributeName>
+          <attributeDefinition>Latitude of the redd in decimal degrees (WGS84). Measured at the center of the redd.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>degree</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">39.3729133898121</minimum>
+                  <maximum exclusive="false">39.5180045148942</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded, or record is a zero-redd survey record with no redd location</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>elevation_ft</attributeName>
+          <attributeDefinition>Elevation at the redd point in feet.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>foot</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">49.82</minimum>
+                  <maximum exclusive="false">134.77</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>accuracy_ft</attributeName>
+          <attributeDefinition>Accuracy of the latitude and longitude measurements in feet.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>foot</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">0.41</minimum>
+                  <maximum exclusive="false">9.84</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>boat_point</attributeName>
+          <attributeDefinition>TRUE if the redd observation was taken from a boat, FALSE otherwise.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>TRUE if the redd observation was taken from a boat, FALSE otherwise.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded</codeExplanation>
+          </missingValueCode>
+        </attribute>
+      </attributeList>
+      <numberOfRecords>39130</numberOfRecords>
+    </dataTable>
+    <dataTable>
+      <entityName>Survey site dates</entityName>
+      <entityDescription>Survey weeks in which each survey location was surveyed by ground survey, with the start and end date of each survey week.</entityDescription>
+      <physical>
+        <objectName>survey_site_dates.csv</objectName>
+        <size unit="bytes">112457</size>
+        <authentication method="MD5">fafb86f04b75ac8060c7163ff3b3d69b</authentication>
+        <dataFormat>
+          <textFormat>
+            <numHeaderLines>1</numHeaderLines>
+            <recordDelimiter>\n</recordDelimiter>
+            <attributeOrientation>column</attributeOrientation>
+            <simpleDelimited>
+              <fieldDelimiter>,</fieldDelimiter>
+            </simpleDelimited>
+          </textFormat>
+        </dataFormat>
+      </physical>
+      <attributeList>
+        <attribute>
+          <attributeName>year</attributeName>
+          <attributeDefinition>Year of redd survey</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>dimensionless</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>natural</numberType>
+                <bounds>
+                  <minimum exclusive="false">2014</minimum>
+                  <maximum exclusive="false">2025</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>location</attributeName>
+          <attributeDefinition>Name of survey location site. Matches location in the other tables in this package.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Name of survey location site. Matches location in the other tables in this package.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>surveyed</attributeName>
+          <attributeDefinition>Whether the site was surveyed during the survey interval (TRUE/FALSE). For 2024-2025, only ground survey weeks in which a redd was found at the site are listed (surveyed = TRUE); sites surveyed with no redds found are not listed. Blank if not recorded.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Whether the site was surveyed during the survey interval (TRUE/FALSE). For 2024-2025, only ground survey weeks in which a redd was found at the site are listed (surveyed = TRUE); sites surveyed with no redds found are not listed. Blank if not recorded.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>start_date</attributeName>
+          <attributeDefinition>Beginning date of the survey interval (survey week). The same for every site surveyed that week. Blank if the site was not surveyed that year, or the survey dates were not recorded.</attributeDefinition>
+          <storageType>date</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>YYYY-MM-DD</formatString>
+              <dateTimeDomain/>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>end_date</attributeName>
+          <attributeDefinition>End date of the survey interval (survey week). The same for every site surveyed that week. Blank if the site was not surveyed that year, or the survey dates were not recorded.</attributeDefinition>
+          <storageType>date</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>YYYY-MM-DD</formatString>
+              <dateTimeDomain/>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+      </attributeList>
+      <numberOfRecords>2529</numberOfRecords>
+    </dataTable>
+    <dataTable>
+      <entityName>Survey site area</entityName>
+      <entityDescription>Survey location area, restoration status, and river mile.</entityDescription>
+      <physical>
+        <objectName>survey_site_area.csv</objectName>
+        <size unit="bytes">1764</size>
+        <authentication method="MD5">8ecd421fe5234bece1fb7153ab55978d</authentication>
+        <dataFormat>
+          <textFormat>
+            <numHeaderLines>1</numHeaderLines>
+            <recordDelimiter>\n</recordDelimiter>
+            <attributeOrientation>column</attributeOrientation>
+            <simpleDelimited>
+              <fieldDelimiter>,</fieldDelimiter>
+            </simpleDelimited>
+          </textFormat>
+        </dataFormat>
+      </physical>
+      <attributeList>
+        <attribute>
+          <attributeName>location</attributeName>
+          <attributeDefinition>Name of survey location site. Matches location in the other tables in this package.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Name of survey location site. Matches location in the other tables in this package.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>area_ft2</attributeName>
+          <attributeDefinition>Area of the survey site in square feet, calculated from a polygon drawn around where the redd survey was performed.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>squareFoot</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>natural</numberType>
+                <bounds>
+                  <minimum exclusive="false">627</minimum>
+                  <maximum exclusive="false">156861</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded (site added in 2024-2025; value not yet provided)</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>if_restored</attributeName>
+          <attributeDefinition>Whether the site was restored (TRUE) or not (FALSE)</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Whether the site was restored (TRUE) or not (FALSE)</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded (site added in 2024-2025; value not yet provided)</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>when_restored</attributeName>
+          <attributeDefinition>For sites that were restored, the year(s) restoration took place.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>For sites that were restored, the year(s) restoration took place.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Site was not restored, or restoration status not yet provided</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>river_mile_from_confluence</attributeName>
+          <attributeDefinition>River mile from the confluence with the Sacramento River</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>mile</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">52</minimum>
+                  <maximum exclusive="false">66.92</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Not recorded (site added in 2024-2025; value not yet provided)</codeExplanation>
+          </missingValueCode>
+        </attribute>
+      </attributeList>
+      <numberOfRecords>50</numberOfRecords>
+    </dataTable>
+    <dataTable>
+      <entityName>Drone redd observations</entityName>
+      <entityDescription>Chinook salmon redds marked on drone (UAV) orthomosaic imagery, 2024-2025, by location and date, including flight dates on which no redds were found.</entityDescription>
+      <physical>
+        <objectName>drone_redd_observation.csv</objectName>
+        <size unit="bytes">394599</size>
+        <authentication method="MD5">362b541ad06fc2a4049e5bc519033ddc</authentication>
+        <dataFormat>
+          <textFormat>
+            <numHeaderLines>1</numHeaderLines>
+            <recordDelimiter>\n</recordDelimiter>
+            <attributeOrientation>column</attributeOrientation>
+            <simpleDelimited>
+              <fieldDelimiter>,</fieldDelimiter>
+            </simpleDelimited>
+          </textFormat>
+        </dataFormat>
+      </physical>
+      <attributeList>
+        <attribute>
+          <attributeName>date</attributeName>
+          <attributeDefinition>Date the flight route was flown (date code of the orthomosaic the redd was marked on)</attributeDefinition>
+          <storageType>date</storageType>
+          <measurementScale>
+            <dateTime>
+              <formatString>YYYY-MM-DD</formatString>
+              <dateTimeDomain/>
+            </dateTime>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>location</attributeName>
+          <attributeDefinition>Name of survey location site. Matches location in the other tables in this package.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Name of survey location site. Matches location in the other tables in this package.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>channel_location</attributeName>
+          <attributeDefinition>Channel in which the location lies: LFC (low-flow channel) or HFC (high-flow channel)</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Channel in which the location lies: LFC (low-flow channel) or HFC (high-flow channel)</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>survey_method</attributeName>
+          <attributeDefinition>Survey method. Always drone in this table.</attributeDefinition>
+          <storageType>string</storageType>
+          <measurementScale>
+            <nominal>
+              <nonNumericDomain>
+                <textDomain>
+                  <definition>Survey method. Always drone in this table.</definition>
+                </textDomain>
+              </nonNumericDomain>
+            </nominal>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>number_redds</attributeName>
+          <attributeDefinition>Number of redds at the point. 1 for each marked redd point; 0 for a location that was flown on that date with no redds found (from the flight route schedule).</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>number</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>whole</numberType>
+                <bounds>
+                  <minimum exclusive="false">0</minimum>
+                  <maximum exclusive="false">1</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+        </attribute>
+        <attribute>
+          <attributeName>longitude</attributeName>
+          <attributeDefinition>Longitude of the redd point in decimal degrees (WGS84), calculated in ArcGIS Pro from the orthomosaic.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>degree</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">-121.63932859</minimum>
+                  <maximum exclusive="false">-121.55048642</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Zero-redd record with no redd point</codeExplanation>
+          </missingValueCode>
+        </attribute>
+        <attribute>
+          <attributeName>latitude</attributeName>
+          <attributeDefinition>Latitude of the redd point in decimal degrees (WGS84), calculated in ArcGIS Pro from the orthomosaic.</attributeDefinition>
+          <storageType>float</storageType>
+          <measurementScale>
+            <ratio>
+              <unit>
+                <standardUnit>degree</standardUnit>
+              </unit>
+              <numericDomain>
+                <numberType>real</numberType>
+                <bounds>
+                  <minimum exclusive="false">39.37345241</minimum>
+                  <maximum exclusive="false">39.51797192</maximum>
+                </bounds>
+              </numericDomain>
+            </ratio>
+          </measurementScale>
+          <missingValueCode>
+            <code>NA</code>
+            <codeExplanation>Zero-redd record with no redd point</codeExplanation>
+          </missingValueCode>
+        </attribute>
+      </attributeList>
+      <numberOfRecords>6489</numberOfRecords>
+    </dataTable>
+    <otherEntity>
+      <entityName>Ground survey locations</entityName>
+      <entityDescription>Shapefile of the ground redd survey location polygons (WGS 84). Field: location, the location name used in all of the tables.</entityDescription>
+      <physical>
+        <objectName>ground_survey_locations.zip</objectName>
+        <size unit="bytes">21521</size>
+        <authentication method="MD5">4e4c259d80fa145968d82b5126b7ef0c</authentication>
+        <dataFormat>
+          <externallyDefinedFormat>
+            <formatName>application/zip</formatName>
+          </externallyDefinedFormat>
+        </dataFormat>
+      </physical>
+      <entityType>unknown</entityType>
+    </otherEntity>
+  </dataset>
+  <additionalMetadata>
+    <metadata>
+      <emlEditor>
+        <app>EMLassemblyline</app>
+        <release>3.6.0</release>
+      </emlEditor>
+    </metadata>
+  </additionalMetadata>
+</eml:eml>
