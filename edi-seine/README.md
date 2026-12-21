@@ -4,7 +4,7 @@ Code, metadata and cleaned data for the **Feather River Beach Seine Fish Survey 
 
 The data come from beach seine surveys run by the California Department of Water Resources (DWR) on the lower Feather River, from the Fish Barrier Dam (river mile 67) down toward the Sacramento River confluence. Each row of the published table is one species/length record from a seine haul, with the sample's location, river mile, gear, haul dimensions, water temperature and habitat descriptors repeated on every row of that sample.
 
-**Status:** draft. The metadata is under review by the data owners (Kassie Henley and Ryon Kurth, DWR), and the package is not yet published. The EDI package number is still the placeholder `edi.000.1`. The plan is to update the package annually as new survey years are added.
+Package is published here: https://portal.edirepository.org/nis/mapbrowse?scope=edi&identifier=2542&revision=1
 
 ## Data at a glance
 
@@ -121,15 +121,6 @@ Inspect the generated EML and run `EMLassemblyline::issues()` if `make_eml()` re
 2. Re-run `clean-data.R` and `qc-data.R`; check `river_mile_unresolved.csv` for new location names and add them to the manual crosswalk in `clean-data.R`.
 3. Update the abstract, methods, attributes and personnel as needed, regenerate the EML with an incremented version (`edi.XXXX.<n+1>`), then publish with `publish-data.R` using `publish_type = "update"`.
 
-## Open items before publication
-
-- **`sample_area`:** for 2015-2025 it is length x width x average depth, which is a volume, but the attribute unit is `squareMeter`. Decide whether to drop depth from the formula or change the unit.
-- **Confirm with the data owners (Kassie Henley, Ryon Kurth):**
-  - the inferred dates for samples 1502 and 1645 (`clean-data.R`)
-  - the meaning of `n/p` in `survey_condition` (126 records) and `lifestage` (145 records)
-  - whether the 70 samples in the 2015-2025 `SAMPLE TBL` that have no catch rows are zero-catch hauls; they are currently absent from the dataset because the pipeline starts from the catch table
-- **Regenerate and check the EML:** re-run `make-eml.R` (it also rebuilds `personnel.txt` from `personnel.csv`), inspect the XML and run `EMLassemblyline::issues()`.
-- **Publish:** reserve an EDI package number to replace `edi.000.1`, set the update frequency in `make-eml.R`, and finish `publish-data.R`.
 
 ## Related resources
 
