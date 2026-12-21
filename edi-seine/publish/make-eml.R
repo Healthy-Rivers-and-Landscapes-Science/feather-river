@@ -78,7 +78,7 @@ maintenance <- "annually"
 # generating and inspecting EML locally. Before submitting to EDI, replace it
 # with your reserved package number. Use "edi.XXXX.1" for a new package, or
 # increment the version (e.g., "edi.XXXX.2") when updating an existing one.
-edi_number <- "edi.000.1"
+edi_number <- "edi.2542.1"
 
 # ==============================================================================
 # Generate EML ----
@@ -136,7 +136,11 @@ make_eml_edi <- function (data_file_names, attributes_file_names, title, table_n
                             eml.path = path_eml, dataset.title = title, temporal.coverage = c(start_date,
                                                                                               end_date), maintenance.description = maintenance,
                             data.table = data_file_names, data.table.name = table_names,
-                            data.table.description = table_descriptions, user.id = Sys.getenv("EDI_USER_ID"),
+                            data.table.description = table_descriptions,
+                            # substrate and cover hold quoted comma-separated values
+                            # (e.g. "Small, Fine"); without this EDI splits them into extra fields
+                            data.table.quote.character = rep("\"", length(data_file_names)),
+                            user.id = Sys.getenv("EDI_USER_ID"),
                             user.domain = "EDI", package.id = edi_number)
   print("If issues are found, use EMLassemblyline::issues() for more information.")
 }

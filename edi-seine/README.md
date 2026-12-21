@@ -67,7 +67,6 @@ edi-seine/
    - sets zero fork lengths (plus counts) to missing
    - sets `count` to 1 for 1997-2001 individual-fish records, and 2008-2014 `length`, `width` and `distance_out` to missing
    - applies documented single-record corrections to dates, water temperature and depth (each keyed on `sample_id` and explained in the script)
-   - parses `n_hauls` from free-text comments
    - collapses substrate and cover to single comma-separated fields
    - assigns each location a river mile through a three-tier crosswalk (exact river-mile site, exact Subsite Table match, normalized Subsite Table match) followed by a hand-built manual crosswalk
    - derives `channel` (LFC, HFC, HFC DS LYR) from river mile
