@@ -50,5 +50,8 @@ rsconnect/
 
 .DS_Store
 
-# Microsoft Office lock/temp files (e.g. "~$Subsite Table.xlsx")
+# Office lock/temp files
 ~$*
+
+# renv library and settings
+renv/

@@ -1,0 +1,28 @@
+ground_location,edi_location,basis,n_points,n_inside_own,n_inside_other,n_outside_all,n_no_polygon
+Bedrock Riffle,bedrock,proposed,44,40,0,4,0
+Eye Riffle,eye,proposed,6,6,0,0,0
+Gateway Riffle,gateway,low - confirm,12,1,1,10,0
+Hatchery Riffle,hatchery,proposed,41,31,9,1,0
+Steep Riffle,steep,proposed,22,19,0,3,0
+Steep Side,steepsidechannel,proposed,18,11,0,7,0
+Upper Hatchery Riffle,upperhatchery,proposed,40,39,0,1,0
+Upper Mathews Side Channel,uppermathews,low - confirm,9,0,0,9,0
+Weir Riffle,weir,proposed,30,26,0,4,0
+Below Lower Auditorium,belowlowerauditorium,exact name match,25,24,1,0,0
+Cottonwood,cottonwood,exact name match,32,22,2,8,0
+Eye Side Channel,eyesidechannel,exact name match,16,8,0,8,0
+Great  western,greatwestern,exact name match,3,0,0,0,3
+Hatchery Pipe,hatcherypipe,exact name match,29,11,16,2,0
+Lower Auditorium,lowerauditorium,exact name match,59,58,1,0,0
+Lower Robinson,lowerrobinson,exact name match,10,10,0,0,0
+Lower Table Mountain,lowertablemountain,exact name match,21,20,1,0,0
+Middle Auditorium,middleauditorium,exact name match,39,38,0,1,0
+Moe's Side Channel,moessidechannel,exact name match,583,535,2,46,0
+Table Mountain,tablemountain,exact name match,19,18,0,1,0
+Top of Auditorium,topofauditorium,exact name match,51,50,1,0,0
+Trailer Park,trailerpark,exact name match,27,9,1,17,0
+Upper Auditorium,upperauditorium,exact name match,40,35,2,3,0
+Upper Cottonwood,uppercottonwood,exact name match,30,25,0,5,0
+Upper Mathews,uppermathews,exact name match,8,7,0,1,0
+Upper Robinson,upperrobinson,exact name match,10,10,0,0,0
+Vance West,vancewest,exact name match,1,0,0,1,0
